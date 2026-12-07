@@ -1,0 +1,1433 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{framed}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\geometry{a4paper, margin=2.2cm}
+
+% Mengatur folder penyimpanan gambar sesuai struktur folder di Overleaf
+\graphicspath{{./}{images/}{Images Tugas 3/Tugas 3/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+% Perintah bantuan untuk menyisipkan gambar output LaTeX dari EMT secara proporsional agar tidak pecah
+\newcommand{\emtgambar}[1]{%
+    \begin{center}
+        \IfFileExists{Images Tugas 3/Tugas 3/#1}{%
+            \includegraphics[scale=0.65]{Images Tugas 3/Tugas 3/#1}%
+        }{%
+            \IfFileExists{#1}{%
+                \includegraphics[scale=0.65]{#1}%
+            }{%
+                \IfFileExists{images/#1}{%
+                    \includegraphics[scale=0.65]{images/#1}%
+                }{%
+                    \fbox{\parbox{0.8\textwidth}{\centering\small \textit{File gambar belum diunggah ke proyek: \texttt{#1}}}}%
+                }%
+            }%
+        }%
+    \end{center}
+}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{EMT untuk Perhitungan Aljabar}} \\[0.6cm]
+    {\large Airvita Indah Permatayanto} \\
+    {\large NIM: 25030630050}
+\end{center}
+
+\vspace{0.4cm}
+
+\tableofcontents
+\newpage
+
+\section{Pendahuluan: EMT untuk Perhitungan Aljabar}
+
+Pada notebook ini Anda belajar menggunakan Euler Math Toolbox (EMT) untuk melakukan berbagai perhitungan terkait dengan materi atau topik dalam Aljabar. Kegiatan yang harus Anda lakukan adalah sebagai berikut:
+
+\begin{itemize}
+    \item Membaca secara cermat dan teliti notebook ini;
+    \item Menerjemahkan teks bahasa Inggris ke bahasa Indonesia;
+    \item Mencoba contoh-contoh perhitungan (perintah EMT) dengan cara meng-ENTER setiap perintah EMT yang ada (pindahkan kursor ke baris perintah);
+    \item Jika perlu Anda dapat memodifikasi perintah yang ada dan memberikan keterangan/penjelasan tambahan terkait hasilnya;
+    \item Menyisipkan baris-baris perintah baru untuk mengerjakan soal-soal Aljabar dari file PDF yang diberikan;
+    \item Memberi catatan hasilnya;
+    \item Jika perlu tuliskan soalnya pada teks notebook (menggunakan format \LaTeX{});
+    \item Gunakan tampilan hasil semua perhitungan yang eksak atau simbolik dengan format \LaTeX{} (seperti contoh-contoh pada notebook ini).
+\end{itemize}
+
+\subsection{Contoh Pertama}
+
+Menyederhanakan bentuk aljabar:
+\[
+6x^{-3}y^5 \times (-7x^2y^{-9})
+\]
+\begin{framed}
+\begin{verbatim}
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-001.png}
+
+Menjabarkan bentuk aljabar:
+\[
+(6x^{-3}+y^5)(-7x^2-y^{-9})
+\]
+\begin{framed}
+\begin{verbatim}
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9))))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-002.png}
+
+\subsection{Contoh Kedua}
+
+Menyederhanakan soal (R.2 nomor 50):
+\emtgambar{EMT4aljabar_terjemahan_id-003.png}
+\begin{framed}
+\begin{verbatim}
+>$&((125*p^12*q^(-14)*r^22)/(25*p^8*q^6*r^(-15)))^(-4)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-004.png}
+
+\section{Baris Perintah}
+
+Baris perintah Euler terdiri atas satu atau beberapa perintah Euler yang diikuti oleh titik koma (\texttt{;}) atau koma (\texttt{,}). Titik koma mencegah pencetakan hasil. Koma setelah perintah terakhir boleh dihilangkan.
+
+Baris perintah berikut hanya akan mencetak hasil ekspresi, bukan penugasan atau perintah format:
+\begin{framed}
+\begin{verbatim}
+>r:=2; h:=4; pi*r^2*h/3
+16.7551608191
+\end{verbatim}
+\end{framed}
+
+Perintah harus dipisahkan dengan spasi. Baris perintah berikut mencetak kedua hasilnya (tanda \texttt{\%} menyatakan hasil perhitungan terakhir sebelumnya):
+\begin{framed}
+\begin{verbatim}
+>pi*2*r*h, %+2*pi*r*h // Ingat tanda % menyatakan hasil perhitungan terakhir sebelumnya
+50.2654824574
+100.530964915
+\end{verbatim}
+\end{framed}
+
+Baris perintah dijalankan sesuai urutan pengguna menekan tombol Enter. Dengan demikian, Anda memperoleh nilai baru setiap kali menjalankan baris kedua:
+\begin{framed}
+\begin{verbatim}
+>x := 1;
+>x := cos(x) // nilai cosinus (x dalam radian)
+0.540302305868
+>x := cos(x)
+0.857553215846
+\end{verbatim}
+\end{framed}
+
+Jika dua baris dihubungkan dengan \texttt{...}, kedua baris akan selalu dijalankan secara bersamaan:
+\begin{framed}
+\begin{verbatim}
+>x := 1.5; ...
+>x := (x+2/x)/2, x := (x+2/x)/2, x := (x+2/x)/2, 
+1.41666666667
+1.41421568627
+1.41421356237
+\end{verbatim}
+\end{framed}
+
+Cara ini juga baik untuk membagi perintah yang panjang menjadi dua baris atau lebih. Anda dapat menekan \texttt{Ctrl+Return} untuk membagi baris menjadi dua pada posisi kursor saat ini, atau \texttt{Ctrl+Back} untuk menggabungkan baris.
+
+Untuk melipat semua baris-majemuk, tekan \texttt{Ctrl+L}. Setelah itu, baris-baris berikutnya hanya akan terlihat jika salah satunya sedang aktif. Untuk melipat satu baris-majemuk, awali baris pertamanya dengan \texttt{\%+ }:
+\begin{framed}
+\begin{verbatim}
+>%+ x=4+5; ...
+> // Baris ini tidak akan terlihat setelah kursor berpindah dari baris tersebut
+\end{verbatim}
+\end{framed}
+
+Baris yang diawali dengan \texttt{\%\%} akan sepenuhnya tidak terlihat:
+\begin{framed}
+\begin{verbatim}
+>%% x^2 // Baris ini tidak akan terlihat.
+81
+\end{verbatim}
+\end{framed}
+
+Euler mendukung perulangan dalam baris perintah selama perulangan tersebut muat dalam satu baris atau baris-majemuk:
+\begin{framed}
+\begin{verbatim}
+>x=1; for i=1 to 5; x := (x+2/x)/2, end; // menghitung akar 2
+1.5
+1.41666666667
+1.41421568627
+1.41421356237
+1.41421356237
+\end{verbatim}
+\end{framed}
+
+Anda dapat menggunakan baris-majemuk dengan mengakhiri baris menggunakan \texttt{ ...}, serta menggunakan struktur kondisional:
+\begin{framed}
+\begin{verbatim}
+>x := 1.5; // komentar ditulis di sini sebelum ...
+>repeat xnew:=(x+2/x)/2; until xnew~=x; ...
+>   x := xnew; ...
+>end; ...
+>x,
+1.41421356237
+>if E^pi>pi^E; then "Thought so!", endif;
+Thought so!
+\end{verbatim}
+\end{framed}
+
+Saat menjalankan perintah, kursor dapat berada di posisi mana pun pada baris perintah. Anda dapat kembali ke perintah sebelumnya atau beralih ke perintah berikutnya dengan tombol panah, serta melihat bantuan fungsi dengan tombol \texttt{F1} atau mengklik dua kali pada nama perintah:
+\begin{framed}
+\begin{verbatim}
+>sqrt(sin(10 deg)/cos(20 deg))
+0.429875017772
+>exp(log(2.5))
+2.5
+\end{verbatim}
+\end{framed}
+
+\section{Sintaks Dasar}
+
+Euler menyediakan fungsi-fungsi matematika yang umum. Fungsi trigonometri bekerja dalam satuan radian atau derajat (dengan simbol derajat melalui tombol \texttt{F7} atau fungsi \texttt{rad(x)}). Fungsi akar kuadrat disebut \texttt{sqrt} dalam Euler atau dapat ditulis \texttt{x\^{}(1/2)}.
+
+\begin{framed}
+\begin{verbatim}
+>g:=9.81; t:=2.5; 1/2*g*t^2
+30.65625
+\end{verbatim}
+\end{framed}
+
+EMT menggunakan sintaks pemrograman untuk menuliskan ekspresi. Untuk memasukkan:
+\[
+e^2 \cdot \left( \frac{1}{3+4 \log(0.6)}+\frac{1}{7} \right)
+\]
+perhatikan bahwa konstanta Euler $e$ ditulis sebagai \texttt{E} dalam EMT:
+\begin{framed}
+\begin{verbatim}
+>E^2*(1/(3+4*log(0.6))+1/7)
+8.77908249441
+\end{verbatim}
+\end{framed}
+
+Untuk menghitung ekspresi yang rumit seperti:
+\[
+\left(\frac{\frac{1}{7} + \frac{1}{8} + 2}{\frac{1}{3} + \frac{1}{2}}\right)^2 \pi
+\]
+Anda perlu memasukkannya dalam bentuk satu baris menggunakan tanda kurung yang cermat:
+\begin{framed}
+\begin{verbatim}
+>((1/7 + 1/8 + 2) / (1/3 + 1/2))^2 * pi
+23.2671801626
+>1/3+1/7, fraction %
+0.47619047619
+10/21
+>(cos(pi/4)+1)^3*(sin(pi/4)+1)^2
+14.4978445072
+\end{verbatim}
+\end{framed}
+
+Operator numerik Euler meliputi:
+\begin{itemize}
+    \item \texttt{+} : operator plus uner atau operator penjumlahan
+    \item \texttt{-} : operator minus uner atau operator pengurangan
+    \item \texttt{*}, \texttt{/} : perkalian dan pembagian
+    \item \texttt{.} : perkalian matriks
+    \item \texttt{a\^{}b} : perpangkatan untuk $a$ positif atau $b$ bilangan bulat (\texttt{a**b} juga dapat digunakan)
+    \item \texttt{n!} : operator faktorial
+\end{itemize}
+
+Beberapa perintah memiliki nama alias, misalnya \texttt{ln} untuk \texttt{log}. Perhatikan pula urutan perpangkatan beruntun \texttt{2\^{}3\^{}4} yang dihitung dari kanan ke kiri sebagai $2^{(3^4)}$:
+\begin{framed}
+\begin{verbatim}
+>ln(E^2), arctan(tan(0.5))
+2
+0.5
+>sin(30 deg)
+0.5
+>2^3^4, (2^3)^4, 2^(3^4)
+2.41785163923e+24
+4096
+2.41785163923e+24
+\end{verbatim}
+\end{framed}
+
+\subsection{Bilangan Real}
+
+Tipe data utama dalam Euler adalah bilangan real dalam format IEEE dengan ketelitian sekitar 16 digit desimal (8 byte):
+\begin{framed}
+\begin{verbatim}
+>longest 1/3
+     0.3333333333333333 
+>printdual(1/3)
+1.0101010101010101010101010101010101010101010101010101*2^-2
+>printhex(1/3)
+5.5555555555554*16^-1
+\end{verbatim}
+\end{framed}
+
+\subsection{String}
+
+String dalam Euler didefinisikan menggunakan tanda kutip ganda (\texttt{"..."}) dan dapat digabungkan menggunakan \texttt{|} atau \texttt{+}:
+\begin{framed}
+\begin{verbatim}
+>"A string can contain anything."
+A string can contain anything.
+>"The area of the circle with radius " + 2 + " cm is " + pi*4 + " cm^2."
+The area of the circle with radius 2 cm is 12.5663706144 cm^2.
+>"Golden Ratio : " + print((1+sqrt(5))/2,5,0)
+Golden Ratio : 1.61803
+>none
+>"1234.5"()
+1234.5
+>v:=["affe","charlie","bravo"]
+affe
+charlie
+bravo
+>w:=[none]; w|v|v
+affe
+charlie
+bravo
+affe
+charlie
+bravo
+\end{verbatim}
+\end{framed}
+
+String Unicode dapat dibuat dengan awalan \texttt{u"..."} serta dianalisis dengan fungsi \texttt{strtochar()}, \texttt{chartoutf()}, dan \texttt{utf()}:
+\begin{framed}
+\begin{verbatim}
+>u"&alpha; = " + 45 + u"&deg;" // pdfLaTeX mungkin gagal menampilkan secara benar
+alpha = 45 deg
+>v=strtochar(u"&Auml; is a German letter")
+[196,  32,  105,  115,  32,  97,  32,  71,  101,  114,  109,  97,  110,
+32,  108,  101,  116,  116,  101,  114]
+>v[1]=strtochar(u"&Uuml;")[1]; chartoutf(v)
+U is a German letter
+>s="We have &alpha;=&beta;."; utf(s)
+We have alpha=beta.
+>u"&#196;hnliches"
+Ahnliches
+\end{verbatim}
+\end{framed}
+
+\subsection{Nilai Boolean}
+
+Dalam Euler, nilai Boolean direpresentasikan dengan \texttt{1=true} atau \texttt{0=false}. Operator logika \texttt{\&\&} (dan) serta \texttt{||} (atau) mengikuti aturan bahasa matriks:
+\begin{framed}
+\begin{verbatim}
+>2<1, "apel"<"banana"
+0
+1
+>2<E && E<3
+1
+>(1:10)>5, nonzeros(%)
+[0,  0,  0,  0,  0,  1,  1,  1,  1,  1]
+[6,  7,  8,  9,  10]
+>N=2|3:2:99 // N berisi elemen 2 dan bilangan2 ganjil dari 3 s.d. 99
+[2,  3,  5,  7,  9,  11,  13,  15,  17,  19,  21,  23,  25,  27,  29,
+31,  33,  35,  37,  39,  41,  43,  45,  47,  49,  51,  53,  55,  57,
+59,  61,  63,  65,  67,  69,  71,  73,  75,  77,  79,  81,  83,  85,
+87,  89,  91,  93,  95,  97,  99]
+>N[nonzeros(isprime(N))] // pilih anggota2 N yang prima
+[2,  3,  5,  7,  11,  13,  17,  19,  23,  29,  31,  37,  41,  43,  47,
+53,  59,  61,  67,  71,  73,  79,  83,  89,  97]
+\end{verbatim}
+\end{framed}
+
+\subsection{Format Keluaran}
+
+Format keluaran bawaan EMT mencetak 12 digit, namun dapat diatur menggunakan \texttt{longestformat}, \texttt{shortformat}, \texttt{format(length,digits)}, \texttt{fraction}, maupun \texttt{defformat}:
+\begin{framed}
+\begin{verbatim}
+>defformat; pi
+3.14159265359
+>longest pi
+      3.141592653589793 
+>printhex(pi)
+3.243F6A8885A30*16^0
+>format(12,5); 1/3, pi, sin(1)
+    0.33333 
+    3.14159 
+    0.84147 
+>format(12); 1/3
+     0.333333333333 
+>shortestformat; random(3,8)
+  0.66    0.2   0.89   0.28   0.53   0.31   0.44    0.3 
+  0.28   0.88   0.27    0.7   0.22   0.45   0.31   0.91 
+  0.19   0.46  0.095    0.6   0.43   0.73   0.47   0.32 
+>setscalarformat(5); pi
+3.1416
+>longestformat; pi
+3.141592653589793
+>format(10,5); pi
+  3.14159 
+>defformat; // default
+>longest pi^2/2
+      4.934802200544679 
+>fraction 1+1/2+1/3+1/4
+25/12
+>longest 0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+ -1.110223024625157e-16 
+>0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1+0.1-1
+0
+\end{verbatim}
+\end{framed}
+
+\section{Ekspresi}
+
+String atau nama dapat digunakan untuk menyimpan ekspresi matematika yang dapat dievaluasi oleh EMT dengan tanda kurung setelah ekspresi:
+\begin{framed}
+\begin{verbatim}
+>r:=2; fx:="pi*r^2"; longest fx()
+      12.56637061435917 
+>fx:="a*sin(x)^2"; fx(5,a=-1)
+-0.919535764538
+>at:=4; function f(expr,x,at) := expr(x); ...
+>f("at*x^2",3,5) // menghitung 4*3^2, bukan 5*3^2
+36
+>at:=4; function f(expr,x,a) := expr(x,at=a); ...
+>f("at*x^2",3,5)
+45
+>at:=4; function f(expr,x) := expr(x); ...
+>f({{"at*x^2",at=5}},3)
+45
+>f &= 5*x;
+>function f(x) := 6*x;
+>f(2)
+12
+>fx &= diff(x^x,x); $&fx
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-005.png}
+
+Bentuk khusus ekspresi dengan \texttt{"@(variables) ..."} serta evaluasi ekspresi simbolik menggunakan parameter bernama:
+\begin{framed}
+\begin{verbatim}
+>"@(a,b) a^2+b^2", %(4,5)
+@(a,b) a^2+b^2
+41
+>fx &= x^3-a*x;  ...
+>a=1.2; fx(0.5)
+-0.475
+>fx(0.5,a=1.1)
+-0.425
+\end{verbatim}
+\end{framed}
+
+\section{Matematika Simbolik}
+
+EMT melakukan perhitungan simbolik dengan bantuan Maxima. Setiap ekspresi yang diawali dengan \texttt{\&} dievaluasi oleh Maxima, dan awalan \texttt{\$\&} mencetak hasilnya menggunakan \LaTeX{}.
+
+\begin{framed}
+\begin{verbatim}
+>$&44!
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-006.png}
+
+Menghitung kombinasi $C(44,10) = \frac{44!}{34! \cdot 10!}$ dan $C(x,3) = \frac{x!}{(x-3)!3!}$:
+\begin{framed}
+\begin{verbatim}
+>$& 44!/(34!*10!) // nilai C(44,10)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-007.png}
+\begin{framed}
+\begin{verbatim}
+>$binomial(44,10) // menghitung C(44,10) menggunakan fungsi binomial()
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-008.png}
+\begin{framed}
+\begin{verbatim}
+>$binomial(x,3) // C(x,3)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-009.png}
+\begin{framed}
+\begin{verbatim}
+>$&binomial(x,3) with x=10 // substitusi x=10 ke C(x,3)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-010.png}
+
+Menampilkan bentuk rasional, penjabaran, pemfaktoran, dan turunan simbolik:
+\begin{framed}
+\begin{verbatim}
+>$(3+x)/(x^2+1)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-011.png}
+\begin{framed}
+\begin{verbatim}
+>&"v := 5; v^2"
+                                  25
+>$&expand((1+x)^4), $&factor(diff(%,x)) // diff: turunan, factor: faktor
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-012.png}
+\emtgambar{EMT4aljabar_terjemahan_id-013.png}
+\begin{framed}
+\begin{verbatim}
+>fx &= (x+1)/(x^4+1); $&fx
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-014.png}
+\begin{framed}
+\begin{verbatim}
+>$&factor(diff(fx,x))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-015.png}
+
+Perintah langsung Maxima menggunakan \texttt{::} dan \texttt{:::}, substitusi dengan \texttt{with}, evaluasi numerik dengan \texttt{float()}, serta konversi kode \LaTeX{} dengan \texttt{tex()}:
+\begin{framed}
+\begin{verbatim}
+>&factor(20!)
+                         2432902008176640000
+>::: factor(10!)
+                               8  4  2
+                              2  3  5  7
+>:: factor(20!)
+                        18  8  4  2
+                       2   3  5  7  11 13 17 19
+>::: av:g$ av^2;
+                                   2
+                                  g
+>fx &= x^3*exp(x), $fx
+                                 3  x
+                                x  E
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-016.png}
+\begin{framed}
+\begin{verbatim}
+>&(fx with x=5), $%, &float(%)
+                                     5
+                                125 E
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-017.png}
+\begin{framed}
+\begin{verbatim}
+                          18551.64488782208
+>fx(5)
+18551.6448878
+>&(fx with x=10)-(fx with x=5), &float(%)
+                                10        5
+                          1000 E   - 125 E
+                         2.20079141499189e+7
+>$factor(diff(fx,x,2))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-018.png}
+\begin{framed}
+\begin{verbatim}
+>tex(fx)
+x^3\,e^{x}
+>fx(0.5)
+0.206090158838
+>$&fx with x=1/2
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-019.png}
+\begin{framed}
+\begin{verbatim}
+>$&fx with x=1+t
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-020.png}
+
+Menyelesaikan persamaan simbolik dengan \texttt{solve()} dan menyederhanakan turunan pecahan dengan flag \texttt{ratsimp}:
+\begin{framed}
+\begin{verbatim}
+>$&solve(x^2+x=4,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-021.png}
+\begin{framed}
+\begin{verbatim}
+>solve("x^2+x",1,y=4)
+1.56155281281
+>sol &= solve(x^2+2*x=4,x); $&sol, sol(), $&float(sol)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-022.png}
+\begin{framed}
+\begin{verbatim}
+[-3.23607,  1.23607]
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-023.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve(x^2+x=1,x), x2 &= x with %[2]; $&x2
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-024.png}
+\emtgambar{EMT4aljabar_terjemahan_id-025.png}
+\begin{framed}
+\begin{verbatim}
+>sol &= solve([x+y=3,x^2+y^2=5],[x,y]); $&sol, $&x*y with sol[1]
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-026.png}
+\emtgambar{EMT4aljabar_terjemahan_id-027.png}
+\begin{framed}
+\begin{verbatim}
+>$& diff((x^3-1)/(x+1),x) // turunan bentuk pecahan
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-028.png}
+\begin{framed}
+\begin{verbatim}
+>$& diff((x^3-1)/(x+1),x) | ratsimp // menyederhanakan pecahan
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-029.png}
+\begin{framed}
+\begin{verbatim}
+>$&factor(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-030.png}
+
+\subsection{Latihan Aljabar}
+
+\textbf{1. Jabarkan soal (R.3 nomor 39 dan 41):}
+\begin{framed}
+\begin{verbatim}
+>$&showev('expand((3*y+4)*(3*y-4))) 
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-031.png}
+\begin{framed}
+\begin{verbatim}
+>$&showev('expand((3*x-2*y)*(3*x+2*y))) 
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-032.png}
+
+\textbf{2. Faktorkan soal (R.4 nomor 23 dan 24):}
+\begin{framed}
+\begin{verbatim}
+>$&showev('factor(t^2+8*t+15)) 
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-033.png}
+\begin{framed}
+\begin{verbatim}
+>$&showev('factor(y^2+12*y+27)) 
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-034.png}
+
+\textbf{3. Sederhanakan soal (R.6 nomor 10 dan 11):}
+\begin{framed}
+\begin{verbatim}
+>$&showev('ratsimp((x^2+2*x-3)/(x^2-9)))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-035.png}
+\begin{framed}
+\begin{verbatim}
+>$&showev('ratsimp((x^3-6*x^2+9*x)/(x^3-3*x^2)))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-036.png}
+
+\textbf{4. Jumlahkan dan sederhanakan soal (R.6 nomor 37):}
+\begin{framed}
+\begin{verbatim}
+>$&ratsimp(3/(x+2)+2/(x^2-4))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-037.png}
+
+\section{Fungsi}
+
+Dalam EMT, fungsi merupakan program yang didefinisikan dengan perintah \texttt{function}. Fungsi satu baris numerik didefinisikan dengan \texttt{:=}, sedangkan fungsi simbolik didefinisikan dengan \texttt{\&=}:
+\begin{framed}
+\begin{verbatim}
+>solve("f",1,y=1)
+0.786151377757
+>function overwrite sin (x) := _sin(x deg) // mendefinisikan ulang sinus dalam derajat
+>sin(45)
+0.707106781187
+>forget sin; sin(pi/4)
+0.707106781187
+\end{verbatim}
+\end{framed}
+
+\subsection{Parameter Bawaan dan Fungsi Simbolik}
+
+\begin{framed}
+\begin{verbatim}
+>function f(x,a=1) := a*x^2
+>f(4)
+16
+>f(4,5)
+80
+>f(4,a=1)
+16
+>function f(x) := a*x^2
+>a=6; f(2)
+24
+>f(2,a:=5)
+20
+>function g(x) &= x^3-x*exp(-x); $&g(x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-038.png}
+\begin{framed}
+\begin{verbatim}
+>$&diff(g(x),x), $&% with x=4/3
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-039.png}
+\emtgambar{EMT4aljabar_terjemahan_id-040.png}
+\begin{framed}
+\begin{verbatim}
+>g(5+g(1))
+178.635099908
+>function G(x) &= factor(integrate(g(x),x)); $&G(c) // integrate: mengintegralkan
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-041.png}
+\begin{framed}
+\begin{verbatim}
+>solve(&g(x),0.5)
+0.703467422498
+>solve(&g,0.5)
+0.703467422498
+>function P(x,n) &= (2*x-1)^n; $&P(x,n)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-042.png}
+\begin{framed}
+\begin{verbatim}
+>function Q(x,n) &= (x+2)^n; $&Q(x,n)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-043.png}
+\begin{framed}
+\begin{verbatim}
+>$&P(x,4), $&expand(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-044.png}
+\emtgambar{EMT4aljabar_terjemahan_id-045.png}
+\begin{framed}
+\begin{verbatim}
+>P(3,4)
+625
+>$&P(x,4)+ Q(x,3), $&expand(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-046.png}
+\emtgambar{EMT4aljabar_terjemahan_id-047.png}
+\begin{framed}
+\begin{verbatim}
+>$&P(x,4)-Q(x,3), $&expand(%), $&factor(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-048.png}
+\emtgambar{EMT4aljabar_terjemahan_id-049.png}
+\emtgambar{EMT4aljabar_terjemahan_id-050.png}
+\begin{framed}
+\begin{verbatim}
+>$&P(x,4)*Q(x,3), $&expand(%), $&factor(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-051.png}
+\emtgambar{EMT4aljabar_terjemahan_id-052.png}
+\emtgambar{EMT4aljabar_terjemahan_id-053.png}
+\begin{framed}
+\begin{verbatim}
+>$&P(x,4)/Q(x,1), $&expand(%), $&factor(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-054.png}
+\emtgambar{EMT4aljabar_terjemahan_id-055.png}
+\emtgambar{EMT4aljabar_terjemahan_id-056.png}
+\begin{framed}
+\begin{verbatim}
+>function f(x) &= x^3-x; $&f(x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-057.png}
+\begin{framed}
+\begin{verbatim}
+>$&integrate(f(x),x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-058.png}
+
+Vektorisasi fungsi dengan kata kunci \texttt{map}, parameter vektor, dan fungsi murni simbolik dengan \texttt{\&\&=}:
+\begin{framed}
+\begin{verbatim}
+>function map f(x) := integrate("x^x",1,x)
+>f(0:0.5:2)
+[-0.783431,  -0.410816,  0,  0.676863,  2.05045]
+>function mylog (x,base=10) := ln(x)/ln(base);
+>mylog(100), mylog(2^6.7,2)
+2
+6.7
+>mylog(E^2,base=E)
+2
+>function f([a,b]) &= a^2+b^2-a*b+b; $&f(a,b), $&f(x,y)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-059.png}
+\emtgambar{EMT4aljabar_terjemahan_id-060.png}
+\begin{framed}
+\begin{verbatim}
+>v=[3,4]; f(v)
+17
+>function lapl(expr,x,y) &&= diff(expr,x,2)+diff(expr,y,2) // turunan parsial kedua
+                 diff(expr, y, 2) + diff(expr, x, 2)
+>$&realpart((x+I*y)^4), $&lapl(%,x,y)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-061.png}
+\emtgambar{EMT4aljabar_terjemahan_id-062.png}
+\begin{framed}
+\begin{verbatim}
+>function f(x,y) &= factor(lapl((x+y^2)^5,x,y)); $&f(x,y)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-063.png}
+
+Sebagai rangkuman:
+\begin{itemize}
+    \item \texttt{\&=} mendefinisikan fungsi simbolik,
+    \item \texttt{:=} mendefinisikan fungsi numerik,
+    \item \texttt{\&\&=} mendefinisikan fungsi murni simbolik.
+\end{itemize}
+
+\subsection{Latihan Komposisi Fungsi}
+
+Diketahui $f(x)=3x+1$, $g(x)=x^2-2x-6$, $h(x)=x^3$ (Soal 2.3 no. 1, 7, 15):
+\begin{framed}
+\begin{verbatim}
+>function f1(x)&=3*x+1
+                               3 x + 1
+>function g1(x)&=x^2-2*x-6
+                              2
+                             x  - 2 x - 6
+>function h1(x)&=x^3
+                                   3
+                                  x
+>$&f1(g1(-1))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-064.png}
+\begin{framed}
+\begin{verbatim}
+>$&f1(h1(-3))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-065.png}
+\begin{framed}
+\begin{verbatim}
+>$&h1(h1(x))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-066.png}
+
+Cari $(f \circ g)(x)$ dan $(g \circ f)(x)$ untuk $f(x)=x+1$, $g(x)=3x^2-2x-1$ (Soal 2.3 no. 19):
+\begin{framed}
+\begin{verbatim}
+>function f2(x)&=x+1
+                                x + 1
+>function g2(x)&=3*x^2-2*x-1
+                               2
+                            3 x  - 2 x - 1
+>$&expand(f2(g2(x)))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-067.png}
+\begin{framed}
+\begin{verbatim}
+>$&expand(g2(f2(x)))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-068.png}
+
+\section{Menyelesaikan Ekspresi}
+
+Ekspresi dapat diselesaikan secara numerik dengan \texttt{solve()} maupun secara simbolik menggunakan pemecah simbolik Maxima:
+\begin{framed}
+\begin{verbatim}
+>solve("x^2-2",1)
+1.41421356237
+>$&solve(x^2=2,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-069.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve(x^2-2,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-070.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve(a*x^2+b*x+c=0,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-071.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve([a*x+b*y=c,d*x+e*y=f],[x,y])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-072.png}
+\begin{framed}
+\begin{verbatim}
+>px &= 4*x^8+x^7-x^4-x; $&px
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-073.png}
+\begin{framed}
+\begin{verbatim}
+>solve(px,1,y=2), px(%)
+0.966715594851
+2
+>sol &= solve(x^2-x-1,x); $&sol
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-074.png}
+\begin{framed}
+\begin{verbatim}
+>longest sol()
+    -0.6180339887498949       1.618033988749895 
+>$&x^2 with sol[1], $&expand(x^2-x-1 with sol[2])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-075.png}
+\emtgambar{EMT4aljabar_terjemahan_id-076.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve([x+y=2,x^3+2*y+x=4],[x,y])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-077.png}
+\begin{framed}
+\begin{verbatim}
+>function f(x,a) := x^a-a^x;
+>solve({{"f",3}},2,y=0.1)
+2.54116291558
+>solve({{"x^a-a^x",a=3}},2,y=0.1)
+2.54116291558
+\end{verbatim}
+\end{framed}
+
+\subsection{Latihan Menyelesaikan Persamaan}
+
+\textbf{1. Persamaan linear soal (R.5 nomor 32):}
+\begin{framed}
+\begin{verbatim}
+>$&solve(9*(2*x+8)=20-(x+5),x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-078.png}
+
+\textbf{2. Persamaan kuadrat soal (R.5 nomor 37 dan 47):}
+\begin{framed}
+\begin{verbatim}
+>$&solve(x^2+5*x=0,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-079.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve(12*z^2+z=6,z)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-080.png}
+
+\textbf{3. Persamaan suku banyak derajat tiga soal (R.5 nomor 87):}
+\begin{framed}
+\begin{verbatim}
+>$&solve(3*x^3+6*x^2-27*x-54=0,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-081.png}
+
+\section{Menyelesaikan Pertidaksamaan}
+
+Untuk menyelesaikan pertidaksamaan secara eksak (simbolik), digunakan perintah Maxima \texttt{fourier\_elim()} yang dipanggil melalui \texttt{load(fourier\_elim)}:
+\begin{framed}
+\begin{verbatim}
+>&load(fourier_elim)
+>$&fourier_elim([x^2 - 1>0],[x]) // x^2-1 > 0
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-082.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x^2 - 1<0],[x]) // x^2-1 < 0
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-083.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x^2 - 1 # 0],[x]) // x^2-1 <> 0
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-084.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x # 6],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-085.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x < 1, x > 1],[x]) // tidak memiliki penyelesaian
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-086.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([minf < x, x < inf],[x]) // solusinya R
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-087.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x^3 - 1 > 0],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-088.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([cos(x) < 1/2],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-089.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[x,y]) // sistem pertidaksamaan
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-090.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([y-x < 5, x - y < 7, 10 < y],[y,x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-091.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim((x + y < 5) and (x - y >8),[x,y])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-092.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim(((x + y < 5) and x < 1) or  (x - y >8),[x,y])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-093.png}
+\begin{framed}
+\begin{verbatim}
+>&fourier_elim([max(x,y) > 6, x # 8, abs(y-1) > 12],[x,y])
+        [6 < x, x < 8, y < - 11] or [8 < x, y < - 11]
+ or [x < 8, 13 < y] or [x = y, 13 < y] or [8 < x, x < y, 13 < y]
+ or [y < x, 13 < y]
+>$&fourier_elim([(x+6)/(x-9) <= 6],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-094.png}
+
+\subsection{Latihan Persamaan dan Pertidaksamaan Nilai Mutlak}
+
+\textbf{1. Soal (3.5 nomor 17 dan 21) selesaikan $|3x+2|=1$ dan $|x-1|+3=6$:}
+\begin{framed}
+\begin{verbatim}
+>$&solve(abs(3*x+2)=1,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-095.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve(abs(x-1)+3=6,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-096.png}
+
+\textbf{2. Soal (3.5 nomor 41) $|3x| < 1$ sama dengan $-1 < 3x < 1$:}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([3*x<1,3*x>-1],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-097.png}
+
+\textbf{3. Soal (3.5 nomor 37) $|x| \ge 4.5$ sama dengan $x \ge 9/2$ atau $x \le -9/2$:}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x>=9/2],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-098.png}
+\begin{framed}
+\begin{verbatim}
+>$&fourier_elim([x<=9/2],[x])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-099.png}
+
+\section{Bahasa Matriks, Vektorisasi, Submatriks, dan Pengurutan}
+
+Vektor dan matriks dimasukkan menggunakan tanda kurung siku, dengan elemen dipisahkan oleh koma dan baris dipisahkan oleh titik koma. Perkalian matriks dilambangkan dengan tanda titik (\texttt{.}), sedangkan operasi elemen demi elemen menggunakan \texttt{*}, \texttt{/}, atau \texttt{\^{}}.
+
+\begin{framed}
+\begin{verbatim}
+>A=[1,2;3,4]
+            1             2 
+            3             4 
+>b=[3;4]
+            3 
+            4 
+>b', inv(A), A.b, A.inv(A)
+[3,  4]
+           -2             1 
+          1.5          -0.5 
+           11 
+           25 
+            1             0 
+            0             1 
+>A.A, A^2, power(A,3), A\b
+            7            10 
+           15            22 
+            1             4 
+            9            16 
+           37            54 
+           81           118 
+           -2 
+          2.5 
+\end{verbatim}
+\end{framed}
+
+\subsection{Latihan Operasi Matriks}
+
+Diketahui $A = \begin{pmatrix} 1 & 2 \\ 4 & 3 \end{pmatrix}$ dan $B = \begin{pmatrix} -3 & 5 \\ 2 & -1 \end{pmatrix}$ (Soal 9.4 nomor 5, 8, 14, 15):
+\begin{framed}
+\begin{verbatim}
+>MA=[1,2;4,3]; MB=[-3,5;2,-1];
+>MA+MB
+           -2             7 
+            6             2 
+>2*MA
+            2             4 
+            8             6 
+>MA.MB
+            1             3 
+           -6            17 
+>MB.MA
+           17             9 
+           -2             1 
+\end{verbatim}
+\end{framed}
+
+\subsection{Membangun Matriks, Vektorisasi, Submatriks, dan Pengurutan}
+
+Berbagai fungsi manipulasi matriks seperti \texttt{redim}, \texttt{dup}, \texttt{flipx}, \texttt{rotleft}, \texttt{drop}, \texttt{setdiag}, \texttt{getdiag}, \texttt{sort}, dan \texttt{unique}:
+\begin{framed}
+\begin{verbatim}
+>v=1:3; v_v
+            1             2             3 
+            1             2             3 
+>redim(1:9,3,3)
+            1             2             3 
+            4             5             6 
+            7             8             9 
+>A=id(5); setdiag(A,-1,1:4)
+            1             0             0             0             0 
+            1             1             0             0             0 
+            0             2             1             0             0 
+            0             0             3             1             0 
+            0             0             0             4             1 
+>sort([5,6,4,8,1,9])
+[1,  4,  5,  6,  8,  9]
+>s=["a","d","e","a","aa","e"]; unique(s)
+a
+aa
+d
+e
+\end{verbatim}
+\end{framed}
+
+\section{Aljabar Linear dan Matriks Simbolik}
+
+Untuk sistem linear $Ax = b$, operator \texttt{A\textbackslash b} menggunakan algoritma eliminasi Gauss.
+
+\subsection{Latihan Sistem Persamaan Linear Tiga Variabel (SPLTV)}
+
+Soal (9.2 nomor 2): $x+6y+3z=4$, $2x+y+2z=3$, $3x-2y+z=0$:
+\begin{framed}
+\begin{verbatim}
+>$&solve([x+6*y+3*z=4,2*x+y+2*z=3,3*x-2*y+z=0])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-100.png}
+\begin{framed}
+\begin{verbatim}
+>MS:=[1,6,3;2,1,2;3,-2,1]; bs:=[4;3;0];
+>MS\bs
+           -2 
+           -1 
+            4 
+\end{verbatim}
+\end{framed}
+
+\subsection{Matriks Simbolik dan Nilai Numerik dalam Ekspresi Simbolik}
+
+Matriks simbolik didefinisikan menggunakan \texttt{\&=} atau \texttt{\&:=}:
+\begin{framed}
+\begin{verbatim}
+>A &= [a,1,1;1,a,1;1,1,a]; $A
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-101.png}
+\begin{framed}
+\begin{verbatim}
+>$&det(A), $&factor(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-102.png}
+\emtgambar{EMT4aljabar_terjemahan_id-103.png}
+\begin{framed}
+\begin{verbatim}
+>$&invert(A) with a=0
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-104.png}
+\begin{framed}
+\begin{verbatim}
+>A &= [1,a;b,2]; $A
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-105.png}
+\begin{framed}
+\begin{verbatim}
+>$&det(A-x*ident(2)), $&solve(%,x)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-106.png}
+\emtgambar{EMT4aljabar_terjemahan_id-107.png}
+\begin{framed}
+\begin{verbatim}
+>$&eigenvalues([a,1;1,a])
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-108.png}
+\begin{framed}
+\begin{verbatim}
+>$&eigenvectors([a,1;1,a]), &%[2][1][1]
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-109.png}
+\begin{framed}
+\begin{verbatim}
+                               [1, - 1]
+>A(a=4,b=5)
+            1             4 
+            5             2 
+>$&A with [a=4,b=5]
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-110.png}
+\begin{framed}
+\begin{verbatim}
+>$&A[1]
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-111.png}
+\begin{framed}
+\begin{verbatim}
+>&A[1,1]:=t+1; $&A
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-112.png}
+\begin{framed}
+\begin{verbatim}
+>v &= makelist(1/(i+j),i,1,3); $v
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-113.png}
+\begin{framed}
+\begin{verbatim}
+>B &:= [1,2;3,4]; $B, $&invert(B)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-114.png}
+\emtgambar{EMT4aljabar_terjemahan_id-115.png}
+\begin{framed}
+\begin{verbatim}
+>$&invert(B)()
+           -2             1 
+          1.5          -0.5 
+>longest B.xinv(B)
+                      1                       0 
+                      0                       1 
+>A=[1,2,3;4,5,6;7,8,9]; real(eigenvalues(A))
+[16.1168,  -1.11684,  0]
+>$&eigenvalues(@A)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-116.png}
+\begin{framed}
+\begin{verbatim}
+>A &:= [1,pi;4,5]; $&A
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-117.png}
+\begin{framed}
+\begin{verbatim}
+>mxmset(A); $&A
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-118.png}
+\begin{framed}
+\begin{verbatim}
+>$&bfloat(sqrt(2)), $&float(sqrt(2))
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-119.png}
+\emtgambar{EMT4aljabar_terjemahan_id-120.png}
+\begin{framed}
+\begin{verbatim}
+>&fpprec:=100; &bfloat(pi)
+        3.14159265358979323846264338327950288419716939937510582097494\
+4592307816406286208998628034825342117068b0
+>B:=[1,pi;3,4]; $&det(@B)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-121.png}
+
+\section{Contoh Aplikasi: Perhitungan Suku Bunga}
+
+Misalkan Anda memiliki modal awal sebesar $K = 5000$ dengan suku bunga $3\%$ per tahun. Nilai akhir setelah 10 tahun dengan bunga majemuk dihitung sebagai berikut:
+\begin{framed}
+\begin{verbatim}
+>K=5000; q=1+3%; K*q
+5150
+>format(12,2); K*q^10
+    6719.58 
+>"Starting from " + K + "$ you get " + round(K*q^10,2) + "$."
+Starting from 5000$ you get 6719.58$.
+>function oneyear (K) := round(K*q,2)
+>VKr=iterate("oneyear",5000,10); VKr[-1]
+    6719.60 
+\end{verbatim}
+\end{framed}
+
+\subsection{Menyelesaikan Persamaan Suku Bunga}
+
+Menambahkan atau mengambil sejumlah uang $R$ setiap tahun dengan iterasi:
+\[
+x_{n+1} = x_n \cdot \left(1 + \frac{P}{100}\right) + R
+\]
+\begin{framed}
+\begin{verbatim}
+>function onepay (K) := K*q+R
+>{x,n}=iterate("onepay",5000,till="x<0"); x, n,
+     -19.83 
+      47.00 
+>function f(K,R,P,n) := iterate("x*(1+P/100)+R",K,n;P,R)[-1]
+>solve("f(5000,-200,x,50)",3)
+       3.15 
+>solve("f(5000,x,3,20)",-200)
+    -336.08 
+\end{verbatim}
+\end{framed}
+
+\subsection{Penyelesaian Simbolik Masalah Suku Bunga}
+
+Setelah $n$ periode, rumus deret geometri untuk saldo akhir adalah:
+\[
+K_n = q^n K + R (1+q+\ldots+q^{n-1}) = q^n K + \frac{q^n-1}{q-1} R
+\]
+\begin{framed}
+\begin{verbatim}
+>function op(K) &= K*q+R; $&op(K)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-122.png}
+\begin{framed}
+\begin{verbatim}
+>$&op(op(op(op(K)))), $&expand(%)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-123.png}
+\emtgambar{EMT4aljabar_terjemahan_id-124.png}
+\begin{framed}
+\begin{verbatim}
+>&sum(q^k,k,0,n-1); $& % = ev(%,simpsum)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-125.png}
+\begin{framed}
+\begin{verbatim}
+>function fs(K,R,P,n) &= (1+P/100)^n*K + ((1+P/100)^n-1)/(P/100)*R; $&fs(K,R,P,n)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-126.png}
+\begin{framed}
+\begin{verbatim}
+>longest f(5000,-200,3,47), longest fs(5000,-200,3,47)
+     -19.82504734650985 
+     -19.82504734652684 
+>solve("fs(5000,-330,3,x)",30)
+      20.51 
+>equ &= fs(K,R,P,n)=Kn; $&equ
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-127.png}
+\begin{framed}
+\begin{verbatim}
+>equ &= (equ with P=100*i); $&equ
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-128.png}
+\begin{framed}
+\begin{verbatim}
+>$&solve(equ,R)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-129.png}
+\begin{framed}
+\begin{verbatim}
+>$&limit(R(5000,0,x,10),x,0)
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-130.png}
+\begin{framed}
+\begin{verbatim}
+>fn &= solve(equ,n) | ratsimp; $&fn
+\end{verbatim}
+\end{framed}
+\emtgambar{EMT4aljabar_terjemahan_id-131.png}
+
+\end{document}

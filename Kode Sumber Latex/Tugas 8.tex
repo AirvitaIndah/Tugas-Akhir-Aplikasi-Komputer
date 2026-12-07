@@ -1,0 +1,732 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage[font=small, labelfont=bf, justification=centering]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{Tugas 8/}}
+
+\setlist[itemize]{label=-}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{codebg}{HTML}{F1F5F9}
+\definecolor{outbg}{HTML}{F8FAFC}
+\definecolor{errbg}{HTML}{FEF2F2}
+\definecolor{errtxt}{HTML}{991B1B}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\DefineVerbatimEnvironment{emtcode}{Verbatim}{
+  fontsize=\small,
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{primary},
+  formatcom=\color{primary}
+}
+
+\DefineVerbatimEnvironment{emtout}{Verbatim}{
+  fontsize=\small,
+  frame=leftline,
+  framerule=1pt,
+  rulecolor=\color{bordergray},
+  formatcom=\color{black}
+}
+
+\DefineVerbatimEnvironment{emterr}{Verbatim}{
+  fontsize=\small,
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{errtxt},
+  formatcom=\color{errtxt}
+}
+
+\newcommand{\plotgambar}[3]{
+  \begin{figure}[htbp]
+    \centering
+    \setlength{\fboxsep}{3pt}
+    \IfFileExists{Tugas 8/#1}{%
+      \fcolorbox{bordergray}{white}{\includegraphics[width=0.36\textwidth, height=3.6cm, keepaspectratio]{Tugas 8/#1}}%
+    }{%
+      \IfFileExists{#1}{%
+        \fcolorbox{bordergray}{white}{\includegraphics[width=0.36\textwidth, height=3.6cm, keepaspectratio]{#1}}%
+      }{%
+        \fcolorbox{bordergray}{outbg}{\parbox{0.36\textwidth}{\centering\vspace{1.2cm}\footnotesize\texttt{#1}\vspace{1.2cm}}}%
+      }%
+    }
+    \vspace{-4pt}
+    \caption{#2 --- {\footnotesize #3}}
+  \end{figure}
+}
+
+\title{\textbf{EMT untuk Statistika}}
+\author{Airvita Indah Permatayanto \\ NIM: 25030630050}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\noindent\textit{Catatan: Dokumen ini disusun sesuai dengan seluruh isi, perintah, keluaran numerik/tabel, serta berkas gambar grafik dari folder \texttt{Tugas 8}.}
+
+\section{Statistika Deskriptif}
+
+Dalam buku catatan ini diperlihatkan grafik statistik, pengujian, dan distribusi utama di Euler. Sebagai langkah awal pada statistika deskriptif, diberikan sekumpulan data pengukuran untuk dihitung median, nilai rata-rata, dan simpangan bakunya.
+
+\begin{emtcode}
+>M=[1000,1004,998,997,1002,1001,998,1004,998,997]; ...
+>median(M), mean(M), dev(M),
+\end{emtcode}
+\begin{emtout}
+999
+999.9
+2.72641400622
+\end{emtout}
+
+Membuat diagram kotak-dan-garis (\textit{box-and-whisker}) untuk data tersebut (dalam kasus ini tidak terdapat pencilan):
+\begin{emtcode}
+>aspect(1.75); boxplot(M):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-001.png}{Diagram Kotak-dan-Garis Data $M$}{Visualisasi sebaran kuartil, median, dan rentang nilai data pengukuran tanpa pencilan.}
+
+Menghitung peluang bahwa suatu nilai lebih besar dari 1005 dengan asumsi distribusi normal, di mana fungsi distribusi kumulatif (CDF) didefinisikan sebagai:
+\[
+\text{normaldis}(x,m,d) = \int_{-\infty}^x \frac{1}{d\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{t-m}{d}\right)^2}\,dt.
+\]
+\begin{emtcode}
+>print((1-normaldis(1005,mean(M),dev(M)))*100,2,unit=" %")
+\end{emtcode}
+\begin{emtout}
+      3.07 %
+\end{emtout}
+
+Selanjutnya diberikan data frekuensi laki-laki pada rentang ukuran tertentu:
+\begin{emtcode}
+>r=155.5:4:187.5; v=[22,71,136,169,139,71,32,8];
+>plot2d(r,v,a=150,b=200,c=0,d=190,bar=1,style="\/"):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-003.png}{Histogram Frekuensi Rentang Ukuran}{Diagram batang distribusi frekuensi pada selang $[155.5, 187.5]$.}
+
+Menyusun tabel batas bawah (BB), batas atas (BA), dan frekuensi:
+\begin{emtcode}
+>T:=r[1:8]' | r[2:9]' | v'; writetable(T,labc=["BB","BA","Frek"])
+\end{emtcode}
+\begin{emtout}
+        BB        BA      Frek
+     155.5     159.5        22
+     159.5     163.5        71
+     163.5     167.5       136
+     167.5     171.5       169
+     171.5     175.5       139
+     175.5     179.5        71
+     179.5     183.5        32
+     183.5     187.5         8
+\end{emtcode}
+
+Menghitung titik tengah tiap kelas dan menentukan rata-rata serta simpangan baku sampel berkelompok:
+\begin{emtcode}
+>M=fold(r,[0.5,0.5])
+>{m,d}=meandev(M,v); m, d,
+\end{emtcode}
+\begin{emtout}
+[157.5,  161.5,  165.5,  169.5,  173.5,  177.5,  181.5,  185.5]
+169.901234568
+5.98912964449
+\end{emtout}
+
+Menambahkan kurva kepadatan distribusi normal $y = \frac{1}{d\sqrt{2\pi}} e^{-(x-m)^2/(2d^2)}$ yang dikalikan $4 \sum v$ pada grafik batang:
+\begin{emtcode}
+>plot2d("qnormal(x,m,d)*sum(v)*4", ...
+>  xmin=min(r),xmax=max(r),thickness=3,add=1):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-005.png}{Histogram dan Kurva Distribusi Normal}{Tumpang susun kurva normal terskala di atas grafik batang frekuensi.}
+
+\section{Tabel dan Pengolahan Data Survei}
+
+Membaca berkas tabel survei \texttt{"table.dat"} dengan terjemahan token:
+\begin{emtcode}
+>printfile("table.dat",4);
+>mf:=["m","f"]; yn:=["y","n"]; ev:=strtokens("g vg m b vb");
+>{MT,hd}=readtable("table.dat",tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+>load over statistics;
+>writetable(MT[1:10],labc=hd,wc=5,tok2:=mf,tok4:=yn,tok5:=ev,tok7:=yn);
+\end{emtcode}
+\begin{emtout}
+ Person  Sex  Age Titanic Evaluation  Tip Problem
+      1    m   30       n          .  1.8       n
+      2    f   23       y          g  1.8       n
+      3    f   26       y          g  1.8       y
+      4    m   33       n          .  2.8       n
+      5    m   37       n          .  1.8       n
+      6    m   28       y          g  2.8       y
+      7    f   31       y         vg  2.8       n
+      8    m   23       n          .  0.8       n
+      9    f   24       y         vg  1.8       y
+     10    m   26       n          .  1.8       n
+\end{emtout}
+
+Menggunakan \texttt{ctok} untuk membaca token otomatis, menyaring baris tanpa \texttt{NAN} menggunakan \texttt{tablecol()}, dan menghitung statistik frekuensi dengan \texttt{getstatistics()}:
+\begin{emtcode}
+>ctok=[2,4,5,7]; {MT,hd,tok}=readtable("table.dat",ctok=ctok);
+>mean(tablecol(MT,6))
+>{xu,count}=getstatistics(tablecol(MT,2));
+>writetable(count',labr=tok[xu])
+\end{emtcode}
+\begin{emtout}
+2.175
+         m        12
+         f        13
+\end{emtout}
+
+Tabulasi silang dua kolom (kolom 2 dan kolom 4):
+\begin{emtcode}
+>MT24=tablecol(MT,[2,4]); ...
+>{xu1,xu2,count}=getstatistics(MT24[1],MT24[2]); ...
+>writetable(count,labr=tok[xu1],labc=tok[xu2])
+\end{emtcode}
+\begin{emtout}
+                   n         y
+         m         7         5
+         f         1        12
+\end{emtcode}
+
+\section{Distribusi Probabilitas}
+
+Simulasi 1000 sampel berdistribusi normal standar beserta perbandingan 10 simulasi menggunakan diagram kotak:
+\begin{emtcode}
+>p=normal(1,1000);
+>plot2d(p,distribution=20,style="\/");
+>plot2d("qnormal(x,0,1)",add=1):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-006.png}{Distribusi Sampel Acak vs Kurva Normal Standar}{Perbandingan histogram 1000 bilangan acak normal dengan kurva kepadatan teoretis.}
+
+\begin{emtcode}
+>p=normal(10,1000); boxplot(p):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-007.png}{Diagram Kotak 10 Simulasi Normal}{Perbandingan median, kuartil, dan pencilan dari 10 kelompok sampel acak normal.}
+
+Simulasi pelemparan dadu 6000 kali dengan \texttt{intrandom} dan \texttt{columnsplot()}:
+\begin{emtcode}
+>k=intrandom(1,6000,6);  ...
+>columnsplot(getmultiplicities(1:6,k));  ...
+>ygrid(1000,color=red):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-008.png}{Simulasi 6000 Kali Pelemparan Dadu}{Frekuensi kemunculan mata dadu 1 sampai 6 dibandingkan garis ekspektasi 1000.}
+
+Distribusi eksponensial $f_X(x) = \lambda e^{-\lambda x}$ untuk $x>0, \lambda>0$:
+\begin{emtcode}
+>plot2d(randexponential(1,1000,2),>distribution):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-011.png}{Distribusi Eksponensial}{Histogram sampel acak berdistribusi eksponensial dengan rata-rata $\mu = 2$.}
+
+Fungsi distribusi kumulatif normal dan visualisasi kuantil pada interval $[2,5]$ untuk $\mathcal{N}(1, 1.5^2)$:
+\begin{emtcode}
+>plot2d("normaldis",-4,4):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-012.png}{Fungsi Distribusi Kumulatif Normal}{Kurva sigmoid $\text{normaldis}(x)$ pada selang $[-4,4]$.}
+
+\begin{emtcode}
+>plot2d("qnormal(x,1,1.5)",-4,6);  ...
+>plot2d("qnormal(x,1,1.5)",a=2,b=5,>add,>filled):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-013.png}{Arsiran Peluang Interval Distribusi Normal}{Daerah luas di bawah kurva normal $\mathcal{N}(1, 1.5^2)$ antara $x=2$ dan $x=5$.}
+
+\begin{emtcode}
+>normaldis(5,1,1.5)-normaldis(2,1,1.5)
+>gauss("qnormal(x,1,1.5)",2,5)
+\end{emtcode}
+\begin{emtout}
+0.248662156979
+0.248662156979
+\end{emtout}
+
+Kepadatan distribusi khi-kuadrat (\textit{chi-square}) untuk derajat kebebasan $5, 10, \dots, 50$:
+\begin{emtcode}
+>plot2d("qchidis(x,(5:5:50)')",0,50):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-016.png}{Keluarga Kurva Distribusi Khi-Kuadrat}{Kepadatan peluang $\chi^2$ untuk derajat kebebasan 5 hingga 50.}
+
+\section{Distribusi Diskret}
+
+Mendefinisikan distribusi diskret khusus (dadu tidak seimbang \texttt{wrongdice}) dan menguji keseragamannya:
+\begin{emtcode}
+>wd = 0|((1:6)+[-0.01,0.01,0,0,0,0])/6;
+>function wrongdice (n,m) := find(wd,random(n,m))
+>columnsplot(getmultiplicities(1:6,wrongdice(1,1000000))):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-017.png}{Simulasi 1 Juta Lemparan Dadu Tidak Seimbang}{Distribusi frekuensi dari pembangkit acak diskret dengan sedikit bias pada sisi 1 dan 2.}
+
+Perhitungan peluang binomial, interval kepercayaan Clopper-Pearson, peluang hipergeometrik, dan simulasi multinomial:
+\begin{emtcode}
+>bindis(410,1000,0.4)
+>clopperpearson(410,1000)
+>invbindis(0.75,1000,0.4)
+>2*hypergeomsum(1,5,13,26)
+\end{emtcode}
+\begin{emtout}
+0.751401349654
+[0.37932,  0.441212]
+409.932733047
+0.321739130435
+\end{emtout}
+
+\section{Menggambar Data Statistik}
+
+Visualisasi data hasil pemilihan umum Jerman (1990--2013) dalam berbagai bentuk grafik:
+\begin{emtcode}
+>BW := [ ...
+>1990,662,319,239,79,8,17; ...
+>1994,672,294,252,47,49,30; ...
+>1998,669,245,298,43,47,36; ...
+>2002,603,248,251,47,55,2; ...
+>2005,614,226,222,61,51,54; ...
+>2009,622,239,146,93,68,76; ...
+>2013,631,311,193,0,63,64];
+>P:=["CDU/CSU","SPD","FDP","Gr","Li"];
+>BT:=BW[,3:7]; BT:=BT/sum(BT); YT:=BW[,1]';
+>BT1:=(BT.[1;1;0;0;0])'*100;
+>statplot(YT,BT1,"b"):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-019.png}{Grafik Garis dan Titik Persentase Dua Partai Besar}{Tren persentase gabungan kursi CDU/CSU dan SPD dari tahun 1990 hingga 2013.}
+
+\begin{emtcode}
+>CP:=[rgb(0.5,0.5,0.5),red,yellow,green,rgb(0.8,0,0)];
+>figure(2,1);  ...
+>figure(1); columnsplot(BW[6,3:7],P,color=CP); ...
+>figure(2); columnsplot(BW[6,3:7]-BW[5,3:7],P,color=CP);  ...
+>figure(0):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-020.png}{Perolehan Kursi 2009 dan Perubahannya}{Perbandingan jumlah kursi tiap partai tahun 2009 dan selisihnya terhadap tahun 2005.}
+
+\begin{emtcode}
+>dataplot(YT,BT',color=CP);  ...
+>labelbox(P,colors=CP,styles="[]",>points,w=0.2,x=0.3,y=0.4):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-021.png}{Grafik Garis Multivariat Perolehan Partai}{Perkembangan proporsi kursi kelima partai politik sepanjang periode pemilihan.}
+
+\begin{emtcode}
+>columnsplot3d(BT,scols=P,srows=YT,angle=30°,ccols=CP):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-022.png}{Grafik Kolom 3D Hasil Pemilu}{Representasi tiga dimensi proporsi kursi berdasarkan tahun dan partai.}
+
+\begin{emtcode}
+>shrinkwindow(>smaller);  ...
+>mosaicplot(BT',srows=YT,scols=P,color=CP,style="#"); ...
+>shrinkwindow():
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-023.png}{Grafik Mosaik Proporsi Kursi}{Diagram mosaik luas proporsional perolehan kursi tiap partai per tahun.}
+
+\begin{emtcode}
+>i=[1,3,5,4,2]; piechart(BW[6,3:7][i],color=CP[i],lab=P[i]):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-024.png}{Diagram Lingkaran Pemilu 2009}{Distribusi persentase kursi parlemen berdasarkan partai pada tahun 2009.}
+
+\begin{emtcode}
+>starplot(normal(1,10)+4,lab=1:10,>rays):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-025.png}{Diagram Bintang (Star Plot)}{Visualisasi radial multivariat untuk 10 variabel acak.}
+
+\begin{emtcode}
+>plot2d(makeimpulse(1:10,random(1,10)),>bar):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-026.png}{Grafik Impuls Data Seragam}{Plot impuls untuk vektor acak berdistribusi seragam pada $[0,1]$.}
+
+\begin{emtcode}
+>logimpulseplot(1:10,-log(random(1,10))*10):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-027.png}{Grafik Impuls Skala Logaritmik}{Visualisasi data berdistribusi eksponensial menggunakan sumbu logaritmik.}
+
+Menghitung frekuensi huruf pada pangram dan memplot distribusi binomial dengan pengaturan sumbu manual:
+\begin{emtcode}
+>v=strtochar("the quick brown fox jumps over the lazy dog"); ...
+>w=ascii("a"):ascii("z"); x=getmultiplicities(w,v); ...
+>cw=[]; for k=w; cw=cw|char(k); end; ...
+>columnsplot(x,lab=cw,width=0.05):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-028.png}{Frekuensi Huruf pada Pangram}{Diagram batang kemunculan setiap huruf alfabet dari \texttt{a} hingga \texttt{z}.}
+
+\begin{emtcode}
+>n=10; p=0.4; i=0:n; x=bin(n,i)*p^i*(1-p)^(n-i); ...
+>columnsplot(x,lab=i,width=0.05,<frame,<grid); ...
+>yaxis(0,0:0.1:1,style="->",>left); xaxis(0,style="."); ...
+>label("p",0,0.25), label("i",11,0); ...
+>textbox(["Binomial distribution","with p=0.4"]):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-029.png}{Distribusi Binomial ($n=10, p=0.4$)}{Grafik kolom distribusi peluang binomial dengan pengaturan sumbu dan kotak teks khusus.}
+
+\begin{emtcode}
+>v:=intrandom(1,10,10); vu:=unique(v);
+>columnsplot(getmultiplicities(vu,v),lab=vu,style="/"):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-030.png}{Frekuensi Elemen Unik Vektor Acak}{Diagram batang nilai-nilai unik yang muncul dari 10 bilangan bulat acak.}
+
+Distribusi empiris, diagram pencar (\textit{scatter plot}), dan diagram kuantil-kuantil (\textit{Q-Q plot}):
+\begin{emtcode}
+>x=normal(1,20); xs=sort(x);
+>figure(2,1); ...
+>figure(1); plot2d("empdist",-4,4;xs); ...
+>figure(2); plot2d(histo(x,v=-4:0.2:4,<bar));  ...
+>figure(0):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-031.png}{Fungsi Distribusi Empiris dan Histogram}{Perbandingan fungsi tangga distribusi kumulatif empiris dengan poligon frekuensi.}
+
+\begin{emtcode}
+>x=normal(1,100); plot2d(x,x+rotright(x),>points,style=".."):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-032.png}{Diagram Pencar Korelasi Positif}{Plot pencar antara $X$ dan $X + Y$ yang memperlihatkan korelasi linear positif.}
+
+\begin{emtcode}
+>x=randt(1,1000,5); y=randnormal(1,1000,mean(x),dev(x)); ...
+>plot2d("x",r=6,style="--",yl="normal",xl="student-t",>vertical); ...
+>plot2d(sort(x),sort(y),>points,color=red,style="x",>add):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-033.png}{Q-Q Plot Distribusi Student-t vs Normal}{Perbandingan kuantil distribusi-$t$ ($df=5$) dengan distribusi normal.}
+
+\begin{emtcode}
+>x=random(1000); y=random(400); ...
+>plot2d("x",0,1,style="--"); ...
+>plot2d(sort(medianexpand(x,400)),sort(y),>points,color=red,style="x",>add):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-034.png}{Q-Q Plot Dua Sampel Ukuran Berbeda}{Perbandingan kuantil dua distribusi seragam menggunakan fungsi \texttt{medianexpand}.}
+
+\section{Regresi dan Korelasi}
+
+Perbandingan regresi linear tanpa bobot dan dengan bobot eksponensial menggunakan \texttt{polyfit()}:
+\begin{emtcode}
+>x=1:10; y=[2,3,1,5,6,3,7,8,9,8];
+>p=polyfit(x,y,1)
+>w &= "exp(-(x-10)^2/10)"; pw=polyfit(x,y,1,w=w(x))
+\end{emtcode}
+\begin{emtout}
+[0.733333,  0.812121]
+[4.71566,  0.38319]
+\end{emtout}
+
+\begin{emtcode}
+>figure(2,1);  ...
+>figure(1); statplot(x,y,"b",xl="Regression"); ...
+>  plot2d("evalpoly(x,p)",>add,color=blue,style="--"); ...
+>  plot2d("evalpoly(x,pw)",5,10,>add,color=red,style="--"); ...
+>figure(2); plot2d(w,1,10,>filled,style="/",fillcolor=red,xl=w); ...
+>figure(0):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-035.png}{Regresi Linear Tanpa Bobot vs Berbobot}{Perbandingan garis regresi standar (biru) dan regresi berbobot Gaussian (merah).}
+
+Analisis hubungan usia mahasiswa, usia ibu, dan usia ayah dari berkas \texttt{"table1.dat"}:
+\begin{emtcode}
+>{MS,hd}:=readtable("table1.dat",tok2:=["m","f"]);
+>scatterplots(tablecol(MS,3:5),hd[3:5]):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-036.png}{Matriks Diagram Pencar Usia}{Korelasi berpasangan antara usia mahasiswa, usia ibu, dan usia ayah.}
+
+\begin{emtcode}
+>cs:=MS[,4:5]'; ps:=polyfit(cs[1],cs[2],1)
+>da:=mean(cs[2]-cs[1])
+>plot2d(cs[1],cs[2],>points);  ...
+>plot2d("evalpoly(x,ps)",color=red,style=".",>add);  ...
+>plot2d("x+da",color=blue,>add):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-037.png}{Regresi Usia Ayah terhadap Usia Ibu}{Perbandingan garis regresi kuadrat terkecil (merah) dan model selisih rata-rata $s = t + 3.65$ (biru).}
+
+\begin{emtcode}
+>boxplot(cs,["mothers","fathers"]):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-038.png}{Diagram Kotak Usia Ibu dan Ayah}{Perbandingan distribusi usia orang tua mahasiswa.}
+
+\begin{emtcode}
+>median(cs[2])-median(cs[1])
+>correl(cs[1],cs[2])
+>rankcorrel(cs[1],cs[2])
+\end{emtcode}
+\begin{emtout}
+1.5
+0.7588307236
+0.758925292358
+\end{emtout}
+
+\section{Membuat Fungsi Baru dan Simulasi Monte Carlo}
+
+Definisi fungsi kemencengan (\textit{skewness}):
+\[
+\text{sk}(x) = \dfrac{\sqrt{n}\sum_i (x_i - m)^3}{\left(\sum_i (x_i - m)^2\right)^{3/2}}.
+\]
+\begin{emtcode}
+>function skew (x:vector) ...
+$m=mean(x);
+$return sqrt(cols(x))*sum((x-m)^3)/(sum((x-m)^2))^(3/2);
+$endfunction
+>function skew1 (x) := 3*(mean(x)-median(x))/dev(x)
+\end{emtcode}
+
+Simulasi Monte Carlo 1000 kali pelemparan 3 dadu dan perbandingan dengan nilai harapan teoretis:
+\begin{emtcode}
+>ds:=sum(intrandom(1000,3,6))';  fs=getmultiplicities(3:18,ds);
+>columnsplot(fs,lab=3:18):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-040.png}{Distribusi Empiris Jumlah Tiga Dadu}{Hasil simulasi 1000 kali pelemparan tiga dadu untuk jumlah mata dadu 3 hingga 18.}
+
+\begin{emtcode}
+>cw=countways(3:18,3,6);
+>plot2d(cw/6^3*1000,>add); plot2d(cw/6^3*1000,>points,>add):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-041.png}{Tumpang Susun Kurva Harapan Jumlah Tiga Dadu}{Kurva distribusi peluang eksak (garis dan titik) di atas histogram hasil simulasi.}
+
+Simulasi distribusi rata-rata sampel dan proses gerak Brown (proses Wiener):
+\begin{emtcode}
+>M=normal(10000,10); dev(mean(M)')
+>plot2d(mean(M)',>distribution):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-042.png}{Distribusi Rata-Rata 10.000 Sampel Normal}{Sebaran rata-rata sampel berukuran $n=10$ dengan simpangan baku mendekati $1/\sqrt{10}$.}
+
+\begin{emtcode}
+>n=1000; m=1000; M=cumsum(normal(n,m)/sqrt(m)); ...
+>t=(1:n)/n; figure(2,1); ...
+>figure(1); plot2d(t,mean(M')'); plot2d(t,0,color=red,>add); ...
+>figure(2); plot2d(t,dev(M')'); plot2d(t,sqrt(t),color=red,>add); ...
+>figure(0):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-043.png}{Simulasi Proses Wiener (1000 Lintasan)}{Rata-rata empiris (atas) dan simpangan baku empiris terhadap kurva teoretis $\sqrt{t}$ (bawah).}
+
+\section{Pengujian Hipotesis dan Pembangkit Bilangan Acak}
+
+Uji kesesuaian khi-kuadrat, uji-$t$, tabel kontingensi, ANOVA (\texttt{varanalysis}), uji median, uji peringkat, dan uji Wilcoxon:
+\begin{emtcode}
+>chitest([90,103,114,101,103,89],dup(100,6)')
+>ttest(mean(s),dev(s),100,200)
+>tcomparedata(normal(1,10),normal(1,10)+2)
+\end{emtcode}
+\begin{emtout}
+0.498830517952
+0.0218365848476
+5.60009101758e-07
+\end{emtout}
+
+Perbandingan frekuensi kemunculan angka satu pada 20 pelemparan dadu dengan distribusi binomial:
+\begin{emtcode}
+>R=random(100,20); R=sum(R*6<=1)'; mean(R)
+>plot2d(R,distribution=max(R)+1,even=1,style="\/"):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-044.png}{Distribusi Banyaknya Angka Satu dalam 20 Lemparan}{Histogram empiris jumlah kemunculan mata dadu 1 dari 100 percobaan.}
+
+\begin{emtcode}
+>A=[23,37,43,52,64,74;27,39,41,49,63,76];
+>tabletest(A)
+>contingency(A)
+>varanalysis(x1,x2,x3)
+>mediantest(a,b)
+>ranktest(a,b)
+>wilcoxon(a,b)
+\end{emtcode}
+\begin{emtout}
+0.990701632326
+0.0427225484717
+0.0138048221371
+0.0241724220052
+0.00199969612469
+0.0296680599405
+\end{emtout}
+
+Pengujian jarak kemunculan kejadian langka pada 10 juta bilangan acak:
+\begin{emtcode}
+>n:=10000000; r:=random(1,n);
+>a:=0.05; d:=differences(nonzeros(r<a));
+>m=getmultiplicities(1:100,d); plot2d(m); ...
+>  plot2d("n*(1-a)^(x-1)*a^2",color=red,>add):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-045.png}{Distribusi Geometrik Jarak Antar Kejadian Langka}{Perbandingan frekuensi jarak kemunculan $r < 0.05$ dengan kurva teoretis (merah).}
+
+\section{Pengantar bagi Pengguna Proyek R dan Pertukaran Data}
+
+Bagian ini membahas perbedaan sintaks antara R dan EMT, meliputi pembuatan vektor, pengindeksan, tipe data, faktor (\texttt{tapply}), array multidimensi, list (\textit{collection}), serta pembacaan/penulisan berkas CSV dan HTML.
+
+Pada bagian pengindeksan, pendefinisian ulang fungsi terlindungi \texttt{sel} memunculkan peringatan bawaan sistem:
+\begin{emtcode}
+>function sel (v,i,s) := v[indexof(s,i)]; ...
+>s=["first","second","third","fourth"]; sel(x,["first","third"],s)
+\end{emtcode}
+\begin{emterr}
+Trying to overwrite protected function sel!
+Error in:
+function sel (v,i,s) := v[indexof(s,i)]; ... ...
+             ^
+[10.4,  3.1]
+\end{emterr}
+
+Visualisasi distribusi selisih hasil kali $ab - cd$ pada bagian Array:
+\begin{emtcode}
+>a=0:6; b=a'; p=flatten(a*b); q=flatten(p-p'); ...
+>u=sort(unique(q)); f=getmultiplicities(u,q); ...
+>statplot(u,f,"h"):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-046.png}{Distribusi Frekuensi Selisih $ab - cd$}{Grafik batang vertikal kemunculan nilai-nilai $ab - cd$ untuk $a,b,c,d \in \{0,\dots,6\}$.}
+
+\begin{emtcode}
+>plot2d(q,distribution=11):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-047.png}{Histogram Kepadatan $ab - cd$}{Histogram otomatis dari distribusi nilai $ab - cd$.}
+
+\begin{emtcode}
+>{x,y}=histo(q,v=-55:10:55); y=y/sum(y)/differences(x); ...
+>plot2d(x,y,>bar,style="/"):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-048.png}{Histogram Ternormalisasi $ab - cd$}{Grafik batang kepadatan dengan total luas di bawah kurva sama dengan 1.}
+
+Membaca berkas \texttt{"excel-data.csv"} dengan pemisah titik koma dan koma desimal:
+\begin{emtcode}
+>M=readmatrix("excel-data.csv",>comma);
+>plot2d(M'[1],M'[2:3],>points,color=[red,green]'):
+\end{emtcode}
+\plotgambar{EMT4Statistika_ID_final-049.png}{Plot Data Pertumbuhan dari Berkas CSV}{Visualisasi dua deret pertumbuhan eksponensial yang dibaca dari \texttt{excel-data.csv}.}
+
+\section{Studi Kasus Statistika}
+
+\subsection{Studi Kasus 1: Distribusi Frekuensi Tingkat Kepuasan Pelanggan}
+
+\textbf{(1) Uraian Materi (Teori):} Distribusi frekuensi digunakan untuk mengetahui banyaknya kemunculan setiap kategori dalam suatu kumpulan data. Modus merupakan kategori dengan frekuensi tertinggi.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC1data := [4,5,3,4,4,2,5,3,4,5,4,3,2,4,5,4,3,4,5,4];
+>{SC1nilai,SC1frek} := getstatistics(SC1data);
+>SC1nilai, SC1frek
+>columnsplot(SC1frek,lab=SC1nilai):
+\end{emtcode}
+\begin{emtout}
+[2,  3,  4,  5]
+[2,  4,  9,  5]
+\end{emtout}
+\plotgambar{EMT4Statistika_ID_final-050.png}{Diagram Batang Tingkat Kepuasan Pelanggan}{Kategori penilaian 4 (baik) memiliki frekuensi tertinggi sebanyak 9 responden.}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} \texttt{getstatistics()} menghasilkan kategori penilaian yang muncul beserta frekuensinya, memperlihatkan bahwa penilaian 4 merupakan modus dari tingkat kepuasan pelanggan.
+
+\subsection{Studi Kasus 2: Peluang Binomial pada Pemeriksaan Produk}
+
+\textbf{(1) Uraian Materi (Teori):} Distribusi binomial menghitung peluang banyaknya keberhasilan dalam $n$ percobaan independen dengan peluang $p$. Fungsi \texttt{bindis(k,n,p)} menghitung $P(X \le k)$.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC2n := 20; SC2p := 0.10; SC2i := 0:SC2n;
+>SC2peluang := bin(SC2n,SC2i)*SC2p^SC2i*(1-SC2p)^(SC2n-SC2i);
+>1-bindis(3,SC2n,SC2p)
+>columnsplot(SC2peluang,lab=SC2i):
+\end{emtcode}
+\begin{emtout}
+0.13295
+\end{emtout}
+\plotgambar{EMT4Statistika_ID_final-051.png}{Distribusi Peluang Binomial ($n=20, p=0.10$)}{Distribusi peluang jumlah produk cacat dari 0 hingga 20.}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} Peluang terdapat sedikitnya 4 produk cacat adalah $P(X \ge 4) = 1 - P(X \le 3) = 0.13295$ (sekitar $13.30\%$).
+
+\subsection{Studi Kasus 3: Simulasi Peluang Jumlah Dua Dadu}
+
+\textbf{(1) Uraian Materi (Teori):} Simulasi Monte Carlo menggunakan bilangan acak untuk memperkirakan peluang teoretis berdasarkan frekuensi relatif.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC3dadu1 := intrandom(1,10000,6);
+>SC3dadu2 := intrandom(1,10000,6);
+>SC3jumlah := SC3dadu1+SC3dadu2;
+>SC3frekuensi := getmultiplicities(2:12,SC3jumlah);
+>SC3empiris := SC3frekuensi[6]/10000;
+>SC3teoretis := 6/36;
+>SC3empiris, SC3teoretis
+>columnsplot(SC3frekuensi,lab=2:12):
+\end{emtcode}
+\begin{emtout}
+0.1695
+0.16667
+\end{emtout}
+\plotgambar{EMT4Statistika_ID_final-052.png}{Simulasi Jumlah Dua Dadu (10.000 Lemparan)}{Frekuensi kemunculan jumlah dua dadu dari 2 hingga 12 dengan puncak pada jumlah 7.}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} Peluang empiris jumlah mata dadu sama dengan 7 sebesar $0.1695$, sangat dekat dengan peluang teoretisnya $6/36 \approx 0.16667$.
+
+\subsection{Studi Kasus 4: Analisis Waktu Tunggu dengan Distribusi Eksponensial}
+
+\textbf{(1) Uraian Materi (Teori):} Distribusi eksponensial memodelkan waktu tunggu dengan parameter laju $\lambda = 1/\mu$ dan peluang ekor atas $P(X > t) = e^{-\lambda t}$.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC4waktu := randexponential(1,10000,3);
+>mean(SC4waktu)
+>SC4empiris := sum(SC4waktu>6)/cols(SC4waktu);
+>SC4teoretis := exp(-6/3);
+>SC4empiris, SC4teoretis
+>plot2d(SC4waktu,distribution=30,style="\/"):
+\end{emtcode}
+\begin{emtout}
+2.9604
+0.1315
+0.13534
+\end{emtout}
+\plotgambar{EMT4Statistika_ID_final-053.png}{Histogram Simulasi Waktu Tunggu Eksponensial}{Sebaran 10.000 simulasi waktu tunggu dengan rata-rata $\mu = 3$ menit.}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} Rata-rata sampel sebesar $2.9604$ menit dan peluang menunggu lebih dari 6 menit sebesar $0.1315$ mendekati nilai teoretisnya $e^{-2} \approx 0.13534$.
+
+\subsection{Studi Kasus 5: Interval Kepercayaan Proporsi Keberhasilan}
+
+\textbf{(1) Uraian Materi (Teori):} Fungsi \texttt{clopperpearson(x,n)} menghitung interval kepercayaan eksak bagi proporsi populasi.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC5lulus := 84; SC5jumlah := 120;
+>SC5proporsi := SC5lulus/SC5jumlah
+>clopperpearson(SC5lulus,SC5jumlah)
+\end{emtcode}
+\begin{emtout}
+0.7
+[0.6096,  0.78024]
+\end{emtout}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} Proporsi kelulusan sampel adalah $0.70$ ($70\%$) dengan interval kepercayaan Clopper-Pearson $[0.6096, 0.78024]$.
+
+\subsection{Studi Kasus 6: Uji Kesesuaian Distribusi dengan Khi-Kuadrat}
+
+\textbf{(1) Uraian Materi (Teori):} Statistik uji khi-kuadrat dihitung dengan $\chi^2 = \sum \frac{(O - E)^2}{E}$ dengan derajat kebebasan $k - 1$.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC6observasi := [18,22,20,16,24];
+>SC6harapan := sum(SC6observasi)/5;
+>SC6chi := sum((SC6observasi-SC6harapan)^2/SC6harapan);
+>SC6pvalue := chicdis(SC6chi,4);
+>SC6chi, SC6pvalue
+\end{emtcode}
+\begin{emtout}
+2
+0.73576
+\end{emtout}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} Diperoleh $\chi^2 = 2$ dengan \textit{p-value} $= 0.73576 > 0.05$, sehingga tidak cukup bukti untuk menolak hipotesis bahwa kelima kategori memiliki peluang yang sama.
+
+\subsection{Studi Kasus 7: Distribusi Rata-Rata Sampel dan Teorema Limit Pusat}
+
+\textbf{(1) Uraian Materi (Teori):} Menurut Teorema Limit Pusat, distribusi rata-rata sampel berukuran $n$ mendekati normal dengan simpangan baku $\text{SE} = \sigma / \sqrt{n}$.
+
+\textbf{(2) Penyelesaian Masalah dengan EMT:}
+\begin{emtcode}
+>SC7mu := 50; SC7sigma := 12; SC7n := 36;
+>SC7se := SC7sigma/sqrt(SC7n);
+>SC7peluang := normaldis(52,SC7mu,SC7se)-normaldis(48,SC7mu,SC7se);
+>SC7se, SC7peluang
+>plot2d("qnormal(x,SC7mu,SC7se)",42,58):
+\end{emtcode}
+\begin{emtout}
+2
+0.68269
+\end{emtout}
+\plotgambar{EMT4Statistika_ID_final-054.png}{Distribusi Normal Rata-Rata Sampel ($\mu=50, \text{SE}=2$)}{Kurva kepadatan rata-rata sampel dengan peluang $0.68269$ berada pada selang $[48,52]$.}
+
+\textbf{(3) Penjelasan Hasil Penyelesaian:} Dengan galat baku $\text{SE} = 12/\sqrt{36} = 2$ menit, peluang rata-rata sampel berada di antara 48 dan 52 menit adalah $0.68269$ ($68.27\%$).
+
+\end{document}

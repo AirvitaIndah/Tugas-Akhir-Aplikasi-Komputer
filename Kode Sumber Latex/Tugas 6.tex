@@ -1,0 +1,1132 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage[font=small, labelfont=bf, justification=centering]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{Images Tugas 6/Tugas 6/}{Images Tugas 6/Tugas 6 2/}}
+
+\setlist[itemize]{label=-}
+
+\definecolor{primary}{HTML}{1E3A8A}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{codebg}{HTML}{F1F5F9}
+\definecolor{outbg}{HTML}{F8FAFC}
+\definecolor{errbg}{HTML}{FEF2F2}
+\definecolor{errtxt}{HTML}{991B1B}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\DefineVerbatimEnvironment{emtcode}{Verbatim}{
+  fontsize=\small,
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{primary},
+  formatcom=\color{primary}
+}
+
+\DefineVerbatimEnvironment{emtout}{Verbatim}{
+  fontsize=\small,
+  frame=leftline,
+  framerule=1pt,
+  rulecolor=\color{bordergray},
+  formatcom=\color{black}
+}
+
+\DefineVerbatimEnvironment{emterr}{Verbatim}{
+  fontsize=\small,
+  frame=leftline,
+  framerule=2pt,
+  rulecolor=\color{errtxt},
+  formatcom=\color{errtxt}
+}
+
+\newcommand{\plotgambar}[3]{
+  \begin{figure}[htbp]
+    \centering
+    \setlength{\fboxsep}{3pt}
+    \fcolorbox{bordergray}{white}{\includegraphics[width=0.36\textwidth, height=3.6cm, keepaspectratio]{#1}}
+    \vspace{-4pt}
+    \caption{#2 --- {\footnotesize #3}}
+  \end{figure}
+}
+
+\title{\textbf{Kalkulus dengan Euler Math Toolbox (EMT)}}
+\author{Airvita Indah Permatayanto \\ NIM: 25030630050}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+\noindent\textit{Catatan: Dokumen ini disusun sesuai dengan seluruh isi, perintah, keluaran numerik/simbolik, serta status eksekusi pada berkas notebook EMT (termasuk keluaran galat yang dibiarkan apa adanya).}
+
+\section{Mendefinisikan Fungsi}
+
+Dalam matematika, fungsi dapat didefinisikan dengan berbagai cara, antara lain:
+\begin{itemize}
+  \item Dengan himpunan pasangan berurut $(x,y)$ yang masing-masing menunjukkan pasangan variabel bebas dan nilai fungsinya.
+  \item Dengan rumus atau aturan tertentu.
+  \item Dengan menggunakan grafik.
+  \item Dengan menggunakan tabel.
+\end{itemize}
+
+Pada perangkat lunak Matematika (termasuk EMT), cara yang paling praktis dan efisien untuk mendefinisikan fungsi adalah menggunakan rumus atau aturan tertentu, dan jika diperlukan dapat disajikan dalam bentuk grafik atau tabel. Dalam EMT, suatu fungsi dapat didefinisikan sebagai fungsi satu baris (\textit{one-line function}) maupun fungsi multibaris (\textit{multiline function}).
+
+\subsection{Mendefinisikan Fungsi Numerik dan Simbolik}
+
+\begin{emtcode}
+>function f(x) := x^3-3*x^2+x-5 // mendefinisikan fungsi f
+>f(2) // menghitung nilai f(2)
+\end{emtcode}
+\begin{emtout}
+-7
+\end{emtout}
+
+\begin{emtcode}
+>f(1:5) // menghitung nilai f(1), f(2), ..., f(5)
+\end{emtcode}
+\begin{emtout}
+[-6,  -7,  -2,  15,  50]
+\end{emtout}
+
+Kita juga dapat mendefinisikan fungsi $g(x)$ dengan rumus yang sama secara simbolik:
+\begin{emtcode}
+>function g(x) &= x^3-3*x^2+x-5; // mendefinisikan fungsi simbolik g
+>g(x)
+\end{emtcode}
+\begin{emtout}
+                            3      2
+                           x  - 3 x  + x - 5
+\end{emtout}
+
+\begin{emtcode}
+>g(2)
+\end{emtcode}
+\begin{emtout}
+-7
+\end{emtout}
+
+\begin{emtcode}
+>g(1:5)
+\end{emtcode}
+\begin{emtout}
+[-6,  -7,  -2,  15,  50]
+\end{emtout}
+
+Fungsi sepotong-sepotong (\textit{piecewise function}) dapat didefinisikan menggunakan konstruksi \texttt{if-else-endif}:
+\begin{emtcode}
+>function h(x) ...
+$if x<0 then return x^2
+$else return -x
+$endif
+$endfunction
+>h(-3), h(0), h(4)
+\end{emtcode}
+\begin{emtout}
+9
+0
+-4
+\end{emtout}
+
+Jika fungsi sepotong-sepotong akan dikenakan pada argumen berupa vektor, perintah \texttt{map} harus ditambahkan:
+\begin{emtcode}
+>map("h",-3:3)
+\end{emtcode}
+\begin{emtout}
+[9,  4,  1,  0,  -1,  -2,  -3]
+\end{emtout}
+
+Alternatif lain adalah menggunakan konstruksi \texttt{if} sebaris (\textit{inline}):
+\begin{emtcode}
+>function p(x) := if(x<0, x^2, -x)
+>p(-3), p(0), p(4), p(-3:3)
+\end{emtcode}
+\begin{emtout}
+9
+0
+-4
+[9,  4,  1,  0,  -1,  -2,  -3]
+\end{emtout}
+
+\subsection{Contoh Fungsi Rasional dan Trigonometri}
+
+\begin{emtcode}
+>function f1(x) &= (x^3-3*x^2+4)/(x^2-2*x-3)
+\end{emtcode}
+\begin{emtout}
+                            3      2
+                           x  - 3 x  + 4
+                           -------------
+                            2
+                           x  - 2 x - 3
+\end{emtout}
+
+\begin{emtcode}
+>f1(2)
+\end{emtcode}
+\begin{emtout}
+0
+\end{emtout}
+
+\begin{emtcode}
+>f1(3)
+\end{emtcode}
+\begin{emtout}
+Floating point error!
+Error in ^
+Try "trace errors" to inspect local variables after errors.
+f1:
+    useglobal; return (x^3-3*x^2+4)/(x^2-2*x-3) 
+\end{emtout}
+
+Terjadi \textit{floating point error} karena penyebut bernilai $0$ pada $x=3$. Untuk nilai vektor:
+\begin{emtcode}
+>f1([-10,-5,0,2,5])
+\end{emtcode}
+\begin{emtout}
+[-11.1538,  -6.125,  -1.33333,  0,  4.5]
+\end{emtout}
+
+Menggambar grafik $f_1(x)$ dan komposisinya $f_1(g(x))$:
+\begin{emtcode}
+>plot2d("f1", -10, 10, -10, 10):
+\end{emtcode}
+\plotgambar{Tugas 6-001.png}{Grafik $f_1(x)$ pada $[-10, 10] \times [-10, 10]$}{Kurva fungsi rasional $f_1(x) = \frac{x^3-3x^2+4}{x^2-2x-3}$ dengan asimtot tegak di $x = -1$ dan $x = 3$, serta asimtot miring $y = x - 1$.}
+
+\begin{emtcode}
+>plot2d("f1(g(x))", -2, 4, -10, 10):
+\end{emtcode}
+\plotgambar{Tugas 6-002.png}{Grafik Komposisi $f_1(g(x))$ pada $[-2, 4] \times [-10, 10]$}{Grafik fungsi komposisi $f_1(g(x))$ yang menunjukkan beberapa diskontinuitas asimtotik pada titik-titik pembuat nol penyebut $g(x)^2 - 2g(x) - 3 = 0$.}
+
+\subsection{Latihan: Definisi, Evaluasi, dan Grafik Fungsi}
+
+Berikut adalah 5 fungsi berbeda jenis yang didefinisikan dan dievaluasi dalam praktikum:
+
+\textbf{1. Fungsi Polinomial:} $f_1(x) = 3x^3 - 3x^2 + 3x - 3$
+\begin{emtcode}
+>function f1(x) := 3*x^3-3*x^2+3*x-3;
+>f1(3)
+\end{emtcode}
+\begin{emtout}
+60
+\end{emtout}
+\begin{emtcode}
+>f1(1:6)
+\end{emtcode}
+\begin{emtout}
+[0,  15,  60,  153,  312,  555]
+\end{emtout}
+
+\textbf{2. Fungsi Rasional:} $f_2(x) = \frac{x^2 + 2x + 3}{x^2 - 1}$
+\begin{emtcode}
+>function f2(x) := (x^2+2*x+3)/(x^2-1);
+>f2(3)
+\end{emtcode}
+\begin{emtout}
+2.25
+\end{emtout}
+\begin{emtcode}
+>f2(2:6)
+\end{emtcode}
+\begin{emtout}
+[3.66667,  2.25,  1.8,  1.58333,  1.45714]
+\end{emtout}
+
+\textbf{3. Fungsi Akar:} $f_3(x) = \sqrt{x^3 - 2x}$
+\begin{emtcode}
+>function f3(x) := sqrt(x^3-2*x);
+>f3(2)
+\end{emtcode}
+\begin{emtout}
+2
+\end{emtout}
+\begin{emtcode}
+>f3(2:7)
+\end{emtcode}
+\begin{emtout}
+[2,  4.58258,  7.48331,  10.7238,  14.2829,  18.1384]
+\end{emtout}
+
+\textbf{4. Fungsi Trigonometri:} $f_4(x) = \sin(x) + \cos(x)$
+\begin{emtcode}
+>function f4(x) := sin(x)+cos(x);
+>f4(pi)
+\end{emtcode}
+\begin{emtout}
+-1
+\end{emtout}
+\begin{emtcode}
+>f4(pi/2:pi)
+\end{emtcode}
+\begin{emtout}
+[1,  -0.301169]
+\end{emtout}
+
+\textbf{5. Fungsi Eksponensial dan Logaritma:} $f_5(x) = e^x + \ln(x)$
+\begin{emtcode}
+>function f5(x) := exp(x)+log(x);
+>f5(2)
+\end{emtcode}
+\begin{emtout}
+8.0822
+\end{emtout}
+\begin{emtcode}
+>f5(1:5)
+\end{emtcode}
+\begin{emtout}
+[2.71828,  8.0822,  21.1842,  55.9844,  150.023]
+\end{emtout}
+
+\textbf{Grafik Masing-Masing Fungsi:}
+\begin{emtcode}
+>plot2d("f1", -10, 10, -10, 10):
+>plot2d("f2", -10, 10, -10, 10):
+>plot2d("f3", 0, 10, 0, 10):
+>plot2d("f4", -2*pi, 2*pi, -2, 2):
+>plot2d("f5", 0.1, 5, -5, 20):
+\end{emtcode}
+\plotgambar{Tugas 6-003.png}{Kelompok Grafik $f_1$ sampai $f_5$}{Plot kurva polinomial $f_1(x)$, rasional $f_2(x)$, akar $f_3(x)$, trigonometri $f_4(x)$, dan eksponensial-logaritma $f_5(x)$.}
+
+\textbf{Fungsi Dua Variabel:} $f(x,y) = x^2 - y^2$
+\begin{emtcode}
+>function f(x,y) := x^2-y^2;
+>f(1,2)
+\end{emtcode}
+\begin{emtout}
+-3
+\end{emtout}
+\begin{emtcode}
+>f(1:3,2:4)
+\end{emtcode}
+\begin{emtout}
+[-3,  -5,  -7]
+\end{emtout}
+\begin{emtcode}
+>plot3d("f"):
+\end{emtcode}
+\plotgambar{Tugas 6-004.png}{Grafik 3D Permukaan Pelana $f(x,y) = x^2 - y^2$}{Permukaan paraboloid hiperbolik (bentuk pelana kuda) dalam ruang tiga dimensi dengan titik pelana di $(0,0,0)$.}
+
+\section{Menghitung Limit}
+
+Perhitungan limit dalam EMT dilakukan menggunakan fungsi simbolik Maxima \texttt{\&=limit(...)}.
+
+\subsection{Contoh Perhitungan Limit}
+
+\begin{emtcode}
+>&limit((x^3-1)/(x-1),x,1)
+\end{emtcode}
+\begin{emtout}
+                                  3
+\end{emtout}
+
+\begin{emtcode}
+>&limit((x^2-3*x-10)/(x^2-x-6),x,3)
+\end{emtcode}
+\begin{emtout}
+                               infinity
+\end{emtout}
+
+\begin{emtcode}
+>&limit((x^2-3*x-10)/(x^2-x-6),x,3,plus)
+\end{emtcode}
+\begin{emtout}
+- inf
+\end{emtout}
+
+\begin{emtcode}
+>&limit((x^2-3*x-10)/(x^2-x-6),x,3,minus)
+\end{emtcode}
+\begin{emtout}
+                                 inf
+\end{emtout}
+
+\begin{emtcode}
+>plot2d("(x^2-3*x-10)/(x^2-x-6)",0,6,-20,20):
+\end{emtcode}
+\plotgambar{Tugas 6-005.png}{Grafik Limit Sepihak di $x = 3$}{Grafik fungsi rasional $\frac{x^2-3x-10}{x^2-x-6}$ pada selang $[0,6]$ dengan asimtot tegak di $x=3$.}
+
+\begin{emtcode}
+>&limit(sin(x)/x,x,0)
+\end{emtcode}
+\begin{emtout}
+                                  1
+\end{emtout}
+
+\begin{emtcode}
+>plot2d("sin(x)/x",-10,10,-0.5,1.5):
+\end{emtcode}
+\plotgambar{Tugas 6-006.png}{Grafik Fungsi Sinc $\sin(x)/x$}{Kurva gelombang teredam $\frac{\sin(x)}{x}$ pada $[-10,10]$ yang mencapai nilai puncak $1$ tepat di $x=0$.}
+
+\begin{emtcode}
+>&limit((1+1/x)^x,x,inf)
+\end{emtcode}
+\begin{emtout}
+                                  %e
+\end{emtout}
+
+\begin{emtcode}
+>plot2d("(1+1/x)^x",0,1000,0,3):
+\end{emtcode}
+\plotgambar{Tugas 6-007.png}{Grafik Konvergensi ke Bilangan Euler $e$}{Kurva $(1 + 1/x)^x$ untuk $x \in [0, 1000]$ yang mendekati garis asimtot datar $y = e \approx 2.71828$.}
+
+\subsection{Latihan: Perhitungan Limit 5 Jenis Fungsi}
+
+\textbf{1. Limit Fungsi Polinomial:} $\lim_{x \to 2} (2x^3 - 5x^2 + 3x - 1)$
+\begin{emtcode}
+>&limit(2*x^3-5*x^2+3*x-1, x, 2)
+\end{emtcode}
+\begin{emtout}
+                                  1
+\end{emtout}
+\begin{emtcode}
+>plot2d("2*x^3-5*x^2+3*x-1", -2, 4, -10, 15):
+\end{emtcode}
+\plotgambar{Tugas 6-008.png}{Grafik Polinomial $2x^3 - 5x^2 + 3x - 1$}{Kurva polinomial kontinu yang melintasi titik $(2, 1)$ secara mulus.}
+
+\textbf{2. Limit Fungsi Rasional:} $\lim_{x \to 2} \frac{x^2 - 4}{x - 2}$
+\begin{emtcode}
+>&limit((x^2-4)/(x-2), x, 2)
+\end{emtcode}
+\begin{emtout}
+                                  4
+\end{emtout}
+\begin{emtcode}
+>plot2d("(x^2-4)/(x-2)", -2, 5, -2, 8):
+\end{emtcode}
+\plotgambar{Tugas 6-009.png}{Grafik Fungsi Rasional $(x^2 - 4)/(x - 2)$}{Garis lurus bergradien $1$ ($y = x+2$) dengan diskontinuitas dapat dihapus di titik $(2, 4)$.}
+
+\textbf{3. Limit Fungsi Akar:} $\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}$
+\begin{emtcode}
+>&limit((sqrt(x)-2)/(x-4), x, 4)
+\end{emtcode}
+\begin{emtout}
+                                  1
+                                  -
+                                  4
+\end{emtout}
+\begin{emtcode}
+>plot2d("(sqrt(x)-2)/(x-4)", 0, 10, 0, 1):
+\end{emtcode}
+\plotgambar{Tugas 6-010.png}{Grafik Fungsi Akar $(\sqrt{x} - 2)/(x - 4)$}{Kurva mulus pada $x \ge 0$ yang menurun landai melewati ketinggian $y = 0.25$ pada $x = 4$.}
+
+\textbf{4. Limit Fungsi Trigonometri:} $\lim_{x \to 0} \frac{1 - \cos(x)}{x^2}$
+\begin{emtcode}
+>&limit((1-cos(x))/x^2, x, 0)
+\end{emtcode}
+\begin{emtout}
+                                  1
+                                  -
+                                  2
+\end{emtout}
+\begin{emtcode}
+>plot2d("(1-cos(x))/x^2", -5, 5, -0.2, 0.8):
+\end{emtcode}
+\plotgambar{Tugas 6-011.png}{Grafik Fungsi Trigonometri $(1 - \cos(x))/x^2$}{Kurva simetris genap berbentuk lonceng yang mencapai puncak di titik $(0, 0.5)$.}
+
+\textbf{5. Limit Fungsi Eksponensial:} $\lim_{x \to 0} \frac{e^x - 1}{x}$
+\begin{emtcode}
+>&limit((exp(x)-1)/x, x, 0)
+\end{emtcode}
+\begin{emtout}
+                                  1
+\end{emtout}
+\begin{emtcode}
+>plot2d("(exp(x)-1)/x", -3, 3, 0, 5):
+\end{emtcode}
+\plotgambar{Tugas 6-012.png}{Grafik Fungsi Eksponensial $(e^x - 1)/x$}{Kurva eksponensial tergeser yang meningkat monoton dan melintasi titik $(0, 1)$.}
+
+\section{Turunan Fungsi}
+
+Definisi turunan pertama fungsi $f(x)$ adalah:
+\[
+f'(x) = \lim_{h \to 0} \frac{f(x+h)-f(x)}{h}
+\]
+Asalkan limit tersebut ada.
+
+\subsection{Penurunan Rumus Turunan Melalui Limit}
+
+\begin{emtcode}
+>&limit(((x+h)^n-x^n)/h,h,0)
+\end{emtcode}
+\begin{emtout}
+                                  n - 1
+                               n x
+\end{emtout}
+
+\begin{emtcode}
+>&limit((sin(x+h)-sin(x))/h,h,0)
+\end{emtcode}
+\begin{emtout}
+                                cos(x)
+\end{emtout}
+
+\begin{emtcode}
+>&limit((cos(x+h)-cos(x))/h,h,0)
+\end{emtcode}
+\begin{emtout}
+- sin(x)
+\end{emtout}
+
+\begin{emtcode}
+>&limit((tan(x+h)-tan(x))/h,h,0)
+\end{emtcode}
+\begin{emtout}
+                                   2
+                                sec (x)
+\end{emtout}
+
+\begin{emtcode}
+>&limit((a^(x+h)-a^x)/h,h,0)
+\end{emtcode}
+\begin{emtout}
+                                x
+                               a  log(a)
+\end{emtout}
+
+\begin{emtcode}
+>&limit((log(x+h)-log(x))/h,h,0)
+\end{emtcode}
+\begin{emtout}
+                                  1
+                                  -
+                                  x
+\end{emtout}
+
+\subsubsection*{Penjelasan Langkah-Langkah Pembuktian Limit Turunan}
+
+\begin{enumerate}
+  \item \textbf{Turunan Fungsi Pangkat ($x^n$):}
+  Menggunakan ekspansi Binomial Newton $(x+h)^n = x^n + n x^{n-1}h + \frac{n(n-1)}{2}x^{n-2}h^2 + \dots + h^n$:
+  \[
+  \lim_{h \to 0} \frac{(x+h)^n - x^n}{h} = \lim_{h \to 0} \left(n x^{n-1} + \frac{n(n-1)}{2}x^{n-2}h + \dots + h^{n-1}\right) = n x^{n-1}.
+  \]
+
+  \item \textbf{Turunan Fungsi Sinus ($\sin(x)$):}
+  Menggunakan identitas penjumlahan sudut $\sin(x+h) = \sin(x)\cos(h) + \cos(x)\sin(h)$:
+  \[
+  \lim_{h \to 0} \frac{\sin(x)(\cos(h)-1) + \cos(x)\sin(h)}{h} = \sin(x)(0) + \cos(x)(1) = \cos(x).
+  \]
+
+  \item \textbf{Turunan Fungsi Kosinus ($\cos(x)$):}
+  Menggunakan identitas $\cos(x+h) = \cos(x)\cos(h) - \sin(x)\sin(h)$:
+  \[
+  \lim_{h \to 0} \frac{\cos(x)(\cos(h)-1) - \sin(x)\sin(h)}{h} = \cos(x)(0) - \sin(x)(1) = -\sin(x).
+  \]
+
+  \item \textbf{Turunan Fungsi Tangen ($\tan(x)$):}
+  Menggunakan identitas $\tan(x+h) - \tan(x) = \frac{\sin(h)}{\cos(x+h)\cos(x)}$:
+  \[
+  \lim_{h \to 0} \frac{\sin(h)}{h} \cdot \frac{1}{\cos(x+h)\cos(x)} = 1 \cdot \frac{1}{\cos^2(x)} = \sec^2(x).
+  \]
+
+  \item \textbf{Turunan Fungsi Eksponensial ($a^x$):}
+  Menggunakan sifat pangkat $a^{x+h} - a^x = a^x(a^h - 1)$:
+  \[
+  a^x \lim_{h \to 0} \frac{a^h - 1}{h} = a^x \ln(a).
+  \]
+
+  \item \textbf{Turunan Fungsi Logaritma Natural ($\ln(x)$):}
+  Menggunakan sifat logaritma $\ln(x+h) - \ln(x) = \ln\left(1 + \frac{h}{x}\right)$:
+  \[
+  \lim_{h \to 0} \frac{1}{h} \ln\left(1 + \frac{h}{x}\right) = \frac{1}{x} \lim_{h \to 0} \ln\left(\left(1 + \frac{h}{x}\right)^{x/h}\right) = \frac{1}{x} \ln(e) = \frac{1}{x}.
+  \]
+\end{enumerate}
+
+\subsection{Perintah Turunan Simbolik dan Numerik (\texttt{diff} vs \texttt{diffc})}
+
+\begin{emtcode}
+>function f(x) &= x^3-3*x^2+x-5;
+>function df(x) &= diff(f(x),x);
+>df(x)
+\end{emtcode}
+\begin{emtout}
+                              2
+                           3 x  - 6 x + 1
+\end{emtout}
+
+\begin{emtcode}
+>df(2)
+\end{emtcode}
+\begin{emtout}
+1
+\end{emtout}
+
+\begin{emtcode}
+>plot2d(["f(x)","df(x)"],-2,4,-10,10,color=[blue,red]):
+\end{emtcode}
+\plotgambar{Tugas 6-013.png}{Grafik Fungsi $f(x)$ dan Turunannya $df(x)$}{Kurva kubik $f(x) = x^3 - 3x^2 + x - 5$ (biru) dan kurva parabola turunannya $f'(x) = 3x^2 - 6x + 1$ (merah).}
+
+Untuk turunan numerik, EMT menyediakan \texttt{diff} (beda hingga maju) dan \texttt{diffc} (beda hingga pusat):
+\begin{emtcode}
+>diff("f",2), diffc("f",2)
+\end{emtcode}
+\begin{emtout}
+1.00000000014
+1
+\end{emtout}
+
+\noindent\textbf{Perbedaan \texttt{diff} dan \texttt{diffc}:}
+Fungsi \texttt{diff} menghitung turunan numerik menggunakan rumus beda maju (\textit{forward difference}) $\frac{f(x+h)-f(x)}{h}$ dengan galat orde $O(h)$, sedangkan \texttt{diffc} menggunakan rumus beda pusat (\textit{central difference}) $\frac{f(x+h)-f(x-h)}{2h}$ yang memiliki tingkat ketelitian lebih tinggi dengan galat orde $O(h^2)$.
+
+\subsection{Latihan: Turunan Pertama, Kedua, dan Grafik 5 Fungsi}
+
+\textbf{1. Fungsi Polinomial:} $g_1(x) = 2x^4 - 3x^2 + 5$
+\begin{emtcode}
+>function g1(x) &= 2*x^4-3*x^2+5;
+>function dg1(x) &= diff(g1(x),x); dg1(x)
+\end{emtcode}
+\begin{emtout}
+                                3
+                             8 x  - 6 x
+\end{emtout}
+\begin{emtcode}
+>function d2g1(x) &= diff(g1(x),x,2); d2g1(x)
+\end{emtcode}
+\begin{emtout}
+                                  2
+                              24 x  - 6
+\end{emtout}
+\begin{emtcode}
+>dg1(1), d2g1(1)
+\end{emtcode}
+\begin{emtout}
+2
+18
+\end{emtout}
+\begin{emtcode}
+>plot2d(["g1(x)","dg1(x)","d2g1(x)"],-2,2,-10,20,color=[blue,red,green]):
+\end{emtcode}
+\plotgambar{Tugas 6-014.png}{Grafik $g_1(x)$, $dg_1(x)$, dan $d^2g_1(x)$}{Kurva berderajat 4 (biru), turunan pertama berderajat 3 (merah), dan turunan kedua berbentuk parabola (hijau).}
+
+\textbf{2. Fungsi Rasional:} $g_2(x) = \frac{x+1}{x-1}$
+\begin{emtcode}
+>function g2(x) &= (x+1)/(x-1);
+>function dg2(x) &= factor(diff(g2(x),x)); dg2(x)
+\end{emtcode}
+\begin{emtout}
+                                   2
+- --------
+                                       2
+                                (x - 1)
+\end{emtout}
+\begin{emtcode}
+>function d2g2(x) &= factor(diff(g2(x),x,2)); d2g2(x)
+\end{emtcode}
+\begin{emtout}
+                                  4
+                              --------
+                                     3
+                              (x - 1)
+\end{emtout}
+\begin{emtcode}
+>dg2(2), d2g2(2)
+\end{emtcode}
+\begin{emtout}
+-2
+4
+\end{emtout}
+\begin{emtcode}
+>plot2d(["g2(x)","dg2(x)","d2g2(x)"],-2,4,-10,10,color=[blue,red,green]):
+\end{emtcode}
+\plotgambar{Tugas 6-015.png}{Grafik $g_2(x)$, $dg_2(x)$, dan $d^2g_2(x)$}{Fungsi rasional (biru), turunan pertama (merah), dan turunan kedua (hijau) dengan asimtot tegak di $x = 1$.}
+
+\textbf{3. Fungsi Akar:} $g_3(x) = \sqrt{x^2+1}$
+\begin{emtcode}
+>function g3(x) &= sqrt(x^2+1);
+>function dg3(x) &= diff(g3(x),x); dg3(x)
+\end{emtcode}
+\begin{emtout}
+                                  x
+                            -------------
+                                   2
+                             sqrt(x  + 1)
+\end{emtout}
+\begin{emtcode}
+>function d2g3(x) &= factor(diff(g3(x),x,2)); d2g3(x)
+\end{emtcode}
+\begin{emtout}
+                                  1
+                           ---------------
+                             2       3/2
+                           (x  + 1)
+\end{emtout}
+\begin{emtcode}
+>dg3(0), d2g3(0)
+\end{emtcode}
+\begin{emtout}
+0
+1
+\end{emtout}
+\begin{emtcode}
+>plot2d(["g3(x)","dg3(x)","d2g3(x)"],-4,4,-2,5,color=[blue,red,green]):
+\end{emtcode}
+\plotgambar{Tugas 6-016.png}{Grafik $g_3(x)$, $dg_3(x)$, dan $d^2g_3(x)$}{Hiperbola atas $\sqrt{x^2+1}$ (biru), turunan pertama (merah), serta turunan kedua (hijau).}
+
+\textbf{4. Fungsi Trigonometri:} $g_4(x) = \sin(2x)$
+\begin{emtcode}
+>function g4(x) &= sin(2*x);
+>function dg4(x) &= diff(g4(x),x); dg4(x)
+\end{emtcode}
+\begin{emtout}
+                              2 cos(2 x)
+\end{emtout}
+\begin{emtcode}
+>function d2g4(x) &= diff(g4(x),x,2); d2g4(x)
+\end{emtcode}
+\begin{emtout}
+- 4 sin(2 x)
+\end{emtout}
+\begin{emtcode}
+>dg4(0), d2g4(pi/4)
+\end{emtcode}
+\begin{emtout}
+2
+-4
+\end{emtout}
+\begin{emtcode}
+>plot2d(["g4(x)","dg4(x)","d2g4(x)"],-pi,pi,-5,5,color=[blue,red,green]):
+\end{emtcode}
+\plotgambar{Tugas 6-017.png}{Grafik $g_4(x)$, $dg_4(x)$, dan $d^2g_4(x)$}{Tiga gelombang harmonik: $\sin(2x)$ (biru), $2\cos(2x)$ (merah), dan $-4\sin(2x)$ (hijau).}
+
+\textbf{5. Fungsi Eksponensial-Logaritma:} $g_5(x) = x \ln(x)$
+\begin{emtcode}
+>function g5(x) &= x*log(x);
+>function dg5(x) &= diff(g5(x),x); dg5(x)
+\end{emtcode}
+\begin{emtout}
+                              log(x) + 1
+\end{emtout}
+\begin{emtcode}
+>function d2g5(x) &= diff(g5(x),x,2); d2g5(x)
+\end{emtcode}
+\begin{emtout}
+                                  1
+                                  -
+                                  x
+\end{emtout}
+\begin{emtcode}
+>dg5(1), d2g5(1)
+\end{emtcode}
+\begin{emtout}
+1
+1
+\end{emtout}
+\begin{emtcode}
+>plot2d(["g5(x)","dg5(x)","d2g5(x)"],0.1,4,-2,6,color=[blue,red,green]):
+\end{emtcode}
+\plotgambar{Tugas 6-018.png}{Grafik $g_5(x)$, $dg_5(x)$, dan $d^2g_5(x)$}{Kurva $x\ln(x)$ (biru), turunan pertama $\ln(x)+1$ (merah), dan turunan kedua $1/x$ (hijau).}
+
+\section{Integral dan Aplikasi Integral Tentu}
+
+\subsection{Integral Tak Tentu, Integral Tentu, dan Integral Numerik}
+
+\begin{emtcode}
+>&integrate(x^3-3*x^2+x-5,x)
+\end{emtcode}
+\begin{emtout}
+                          4
+                         x     3    2
+                         -- - x  + x  - 5 x
+                         4
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(sin(x)^2,x)
+\end{emtcode}
+\begin{emtout}
+                                  sin(2 x)
+                              x - --------
+                                     2
+                              ------------
+                                   2
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(1/(x^2+1),x)
+\end{emtcode}
+\begin{emtout}
+                               atan(x)
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(x^3-3*x^2+x-5,x,0,4)
+\end{emtcode}
+\begin{emtout}
+- 12
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(exp(-x^2),x,0,inf)
+\end{emtcode}
+\begin{emtout}
+                              sqrt(%pi)
+                              ---------
+                                  2
+\end{emtout}
+
+\noindent\textbf{Penjelasan Analitik Integral Gaussian $\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$:}
+Misalkan $I = \int_0^\infty e^{-x^2}\,dx$. Dengan mengalikan dua integral serupa pada peubah $x$ dan $y$ pada kuadran pertama, diperoleh:
+\[
+I^2 = \int_0^\infty \int_0^\infty e^{-(x^2+y^2)}\,dx\,dy.
+\]
+Melalui transformasi ke koordinat polar ($x = r\cos\theta$, $y = r\sin\theta$, $dx\,dy = r\,dr\,d\theta$ dengan $0 \le r < \infty$ dan $0 \le \theta \le \frac{\pi}{2}$):
+\[
+I^2 = \int_0^{\pi/2} \int_0^\infty e^{-r^2} r\,dr\,d\theta = \frac{\pi}{2} \left[ -\frac{1}{2} e^{-r^2} \right]_0^\infty = \frac{\pi}{4} \implies I = \frac{\sqrt{\pi}}{2}.
+\]
+
+Untuk fungsi yang sulit atau tidak dapat diintegralkan secara simbolik, digunakan integrasi numerik \texttt{integrate}:
+\begin{emtcode}
+>integrate("exp(-x^2)",0,10)
+\end{emtcode}
+\begin{emtout}
+0.886226925453
+\end{emtout}
+
+\begin{emtcode}
+>sqrt(pi)/2
+\end{emtcode}
+\begin{emtout}
+0.886226925453
+\end{emtout}
+
+\subsection{Aplikasi Integral Tentu: Luas, Volume, Panjang Kurva, dan Sikloid}
+
+\subsubsection*{1. Luas Daerah dan Volume Benda Putar}
+
+\begin{emtcode}
+>function f(x) &= x^2; function g(x) &= sqrt(x);
+>&integrate(g(x)-f(x),x,0,1)
+\end{emtcode}
+\begin{emtout}
+                                  1
+                                  -
+                                  3
+\end{emtout}
+
+\begin{emtcode}
+>plot2d(["x^2","sqrt(x)"],0,1.2,0,1.2,color=[blue,red]):
+\end{emtcode}
+\plotgambar{Tugas 6-019.png}{Daerah Antara Kurva $y = x^2$ dan $y = \sqrt{x}$}{Daerah berbentuk lensa simetris yang dibatasi kurva $y = \sqrt{x}$ (merah) dan $y = x^2$ (biru) pada selang $[0,1]$.}
+
+Volume benda putar mengelilingi sumbu-$x$ dan sumbu-$y$:
+\begin{emtcode}
+>&%pi*integrate(g(x)^2-f(x)^2,x,0,1)
+\end{emtcode}
+\begin{emtout}
+                                 3 %pi
+                                 -----
+                                  10
+\end{emtout}
+
+\begin{emtcode}
+>&2*%pi*integrate(x*(g(x)-f(x)),x,0,1)
+\end{emtcode}
+\begin{emtout}
+                                 3 %pi
+                                 -----
+                                  10
+\end{emtout}
+
+\subsubsection*{2. Panjang Kurva}
+
+Rumus panjang kurva $y = f(x)$ dari $x=a$ sampai $x=b$ adalah $L = \int_a^b \sqrt{1 + [f'(x)]^2}\,dx$, dan untuk kurva parametrik $(x(t), y(t))$ adalah $L = \int_{t_1}^{t_2} \sqrt{[x'(t)]^2 + [y'(t)]^2}\,dt$.
+
+\begin{emtcode}
+>function f(x) &= x^(3/2);
+>&integrate(sqrt(1+diff(f(x),x)^2),x,0,4)
+\end{emtcode}
+\begin{emtout}
+                            8 (10 sqrt(10) - 1)
+                            -------------------
+                                    27
+\end{emtout}
+
+Keliling lingkaran berjari-jari $r$ dengan persamaan parametrik $x(t) = r\cos(t)$, $y(t) = r\sin(t)$:
+\begin{emtcode}
+>t=linspace(0,2*pi,100);
+>x=cos(t); y=sin(t);
+>plot2d(x,y,r=1.2):
+\end{emtcode}
+\plotgambar{Tugas 6-020.png}{Grafik Lingkaran Satuan Parametrik}{Lingkaran penuh berpusat di $(0,0)$ dengan jari-jari $r=1$ pada bidang koordinat Cartesius.}
+
+Selanjutnya, pada bagian perhitungan keliling lingkaran simbolik dan kurva sikloid di bawah ini, variabel \texttt{t}, \texttt{x}, dan \texttt{y} masih menyimpan vektor numerik dari plot lingkaran sebelumnya sehingga memunculkan pesan galat berikut pada notebook:
+
+\begin{emtcode}
+>&assume(r>0);
+>&integrate(sqrt(diff(r*cos(t),t)^2+diff(r*sin(t),t)^2),t,0,2*%pi)
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+diff: second argument must be a variable; found errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\subsubsection*{3. Sikloid (Cycloid)}
+
+Kurva sikloid didefinisikan secara parametrik sebagai $x(t) = r(t - \sin t)$ dan $y(t) = r(1 - \cos t)$. Pada blok perintah berikut, galat yang sama terjadi karena variabel simbolik bertabrakan dengan vektor numerik:
+
+\begin{emtcode}
+>function x(t) &= r*(t-sin(t));
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+define: argument cannot be an atom or a string; found errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\begin{emtcode}
+>function y(t) &= r*(1-cos(t));
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+define: argument cannot be an atom or a string; found errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\begin{emtcode}
+>&trigsimp(diff(x(t),t)^2+diff(y(t),t)^2)
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+diff: second argument must be a variable; found errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\begin{emtcode}
+>&integrate(sqrt(2*r^2*(1-cos(t))),t,0,2*%pi)
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+Wrong number of arguments to errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\begin{emtcode}
+>t=linspace(0,4*pi,200);
+>plot2d(t-sin(t),1-cos(t),xmin=0,xmax=4*pi,ymin=0,ymax=3):
+\end{emtcode}
+\plotgambar{Tugas 6-021.png}{Grafik Kurva Sikloid Dua Lengkungan}{Dua lengkungan penuh kurva sikloid untuk $r=1$ pada selang $t \in [0, 4\pi]$.}
+
+\subsection{Kurvatur (Kelengkungan) Kurva}
+
+Kelengkungan $\kappa$ menyatakan laju perubahan arah garis singgung terhadap panjang busur kurva ($\kappa = \left|\frac{d\phi}{ds}\right|$):
+\begin{itemize}
+  \item \textbf{Kurva bidang $y = f(x)$:}
+  \[
+  \kappa(x) = \frac{|f''(x)|}{\left(1 + [f'(x)]^2\right)^{3/2}}
+  \]
+  \item \textbf{Kurva parametrik $(x(t), y(t))$:}
+  \[
+  \kappa(t) = \frac{|x'(t)y''(t) - y'(t)x''(t)|}{\left([x'(t)]^2 + [y'(t)]^2\right)^{3/2}}
+  \]
+\end{itemize}
+
+Perintah di bawah ini juga mewarisi variabel vektor \texttt{x} dan \texttt{t} dari blok sebelumnya:
+\begin{emtcode}
+>function f(x) &= x^2;
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+define: argument cannot be an atom or a string; found errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\begin{emtcode}
+>function k(x) &= abs(diff(f(x),x,2))/(1+diff(f(x),x)^2)^(3/2);
+\end{emtcode}
+\begin{emterr}
+Maxima said:
+define: argument cannot be an atom or a string; found errexp1
+ -- an error. To debug this try debugmode(true);
+\end{emterr}
+
+\begin{emtcode}
+>k(0), k(1)
+\end{emtcode}
+\begin{emterr}
+Variable or function k not found.
+Error in:
+k(0), k(1) ...
+    ^
+\end{emterr}
+
+\begin{emtcode}
+>plot2d(["x^2","2/(1+4*x^2)^(3/2)"],-2,2,0,4,color=[blue,red]):
+\end{emtcode}
+\plotgambar{Tugas 6-022.png}{Grafik Parabola $y = x^2$ dan Kurvaturnya}{Kurva parabola $y=x^2$ (biru) bersama kurva fungsi kelengkungannya $\kappa(x) = \frac{2}{(1+4x^2)^{3/2}}$ (merah).}
+
+\subsection{Latihan: Integral dan Aplikasi Integral}
+
+\subsubsection*{1. Lima Contoh Antiturunan (Integral Tak Tentu)}
+
+\begin{emtcode}
+>&integrate(4*x^3 - 6*x^2 + 2*x - 7, x)
+\end{emtcode}
+\begin{emtout}
+                          4      3    2
+                         x  - 2 x  + x  - 7 x
+\end{emtout}
+
+\begin{emtcode}
+>&integrate((2*x + 3)/(x^2 + 3*x + 5), x)
+\end{emtcode}
+\begin{emtout}
+                              2
+                         log(x  + 3 x + 5)
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(x * sqrt(x^2 + 4), x)
+\end{emtcode}
+\begin{emtout}
+                             2     3/2
+                           (x  + 4)
+                           -----------
+                                3
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(cos(3*x) + sin(2*x), x)
+\end{emtcode}
+\begin{emtout}
+                        sin(3 x)   cos(2 x)
+                        -------- - --------
+                           3          2
+\end{emtout}
+
+\begin{emtcode}
+>&integrate(x * exp(x), x)
+\end{emtcode}
+\begin{emtout}
+                                    x
+                            (x - 1) %e
+\end{emtout}
+
+\subsubsection*{2. Lima Contoh Fungsi yang Tidak Dapat Diintegralkan Secara Analitik (Integrasi Numerik)}
+
+\begin{emtcode}
+>integrate("sin(x)/x", 0, 1)
+\end{emtcode}
+\begin{emtout}
+0.946083070367
+\end{emtout}
+
+\begin{emtcode}
+>integrate("exp(x^2)", 0, 1)
+\end{emtcode}
+\begin{emtout}
+1.46265174591
+\end{emtout}
+
+\begin{emtcode}
+>integrate("cos(x^2)", 0, 2)
+\end{emtcode}
+\begin{emtout}
+0.461461462416
+\end{emtout}
+
+\begin{emtcode}
+>integrate("sqrt(1 + x^3)", 0, 2)
+\end{emtcode}
+\begin{emtout}
+3.2413092632
+\end{emtout}
+
+\begin{emtcode}
+>integrate("1/log(x)", 2, 5)
+\end{emtcode}
+\begin{emtout}
+2.58942452992
+\end{emtout}
+
+\subsubsection*{3. Luas Daerah Antara Dua Kurva}
+
+Menghitung luas daerah yang dibatasi oleh $y = x + 2$ dan $y = x^2$ pada selang perpotongan $[-1, 2]$:
+\begin{emtcode}
+>&integrate((x+2) - x^2, x, -1, 2)
+\end{emtcode}
+\begin{emtout}
+                                  9
+                                  -
+                                  2
+\end{emtout}
+
+\begin{emtcode}
+>plot2d(["x+2","x^2"], -2, 3, -1, 6, color=[blue,red]):
+\end{emtcode}
+\plotgambar{Tugas 6-023.png}{Luas Daerah Antara Garis $y = x + 2$ dan Parabola $y = x^2$}{Daerah tertutup yang dibatasi garis lurus $y=x+2$ (biru) dan parabola $y=x^2$ (merah).}
+
+\subsubsection*{4. Volume Benda Putar}
+
+Menghitung volume benda putar dari daerah di bawah $y = \sqrt{x}$ pada selang $[0,4]$ yang diputar mengelilingi sumbu-$x$ dan sumbu-$y$:
+\begin{emtcode}
+>&%pi * integrate((sqrt(x))^2, x, 0, 4)
+\end{emtcode}
+\begin{emtout}
+                                8 %pi
+\end{emtout}
+
+\begin{emtcode}
+>&2 * %pi * integrate(x * sqrt(x), x, 0, 4)
+\end{emtcode}
+\begin{emtout}
+                               128 %pi
+                               -------
+                                  5
+\end{emtout}
+
+\subsubsection*{5. Panjang Kurva}
+
+Menghitung panjang kurva katenari $y = \cosh(x) = \frac{e^x + e^{-x}}{2}$ pada selang $[-1, 1]$:
+\begin{emtcode}
+>&integrate(sqrt(1 + sinh(x)^2), x, -1, 1)
+\end{emtcode}
+\begin{emtout}
+                              2 sinh(1)
+\end{emtout}
+
+\begin{emtcode}
+>plot2d("cosh(x)", -2, 2, 0, 4):
+\end{emtcode}
+\plotgambar{Tugas 6-024.png}{Grafik Kurva Katenari $y = \cosh(x)$}{Kurva berbentuk rantai menggantung simetris dengan titik terendah di $(0,1)$.}
+
+\subsubsection*{6. Kurvatur dalam Empat Representasi Kurva}
+
+Kelengkungan $\kappa$ dapat dihitung untuk kurva eksplisit $y=f(x)$, kurva parametrik $(x(t), y(t))$, kurva polar $r = f(\theta)$, maupun kurva implisit $F(x,y)=0$:
+\begin{itemize}
+  \item \textbf{Kurva Eksplisit ($y = \sin(x)$ pada $x = \pi/2$):}
+  \[
+  \kappa(x) = \frac{|-\sin(x)|}{(1 + \cos^2(x))^{3/2}} \implies \kappa\left(\frac{\pi}{2}\right) = 1.
+  \]
+  \item \textbf{Kurva Parametrik (Elips $x(t) = a\cos t, y(t) = b\sin t$):}
+  \[
+  \kappa(t) = \frac{ab}{(a^2\sin^2 t + b^2\cos^2 t)^{3/2}}.
+  \]
+  \item \textbf{Kurva Polar ($r = f(\theta)$):}
+  \[
+  \kappa(\theta) = \frac{|r^2 + 2(r')^2 - r r''|}{(r^2 + (r')^2)^{3/2}}.
+  \]
+  \item \textbf{Kurva Implisit ($F(x,y) = 0$):}
+  \[
+  \kappa(x,y) = \frac{|F_{xx}F_y^2 - 2F_{xy}F_x F_y + F_{yy}F_x^2|}{(F_x^2 + F_y^2)^{3/2}}.
+  \]
+\end{itemize}
+
+\section{Penutup}
+
+Melalui praktikum dan latihan ini, Euler Math Toolbox (EMT) terbukti mampu menangani berbagai komputasi kalkulus secara terpadu—mulai dari pendefinisian fungsi numerik maupun simbolik, evaluasi limit, penurunan analitik dan numerik, hingga perhitungan integral beserta aplikasi geometrisnya (luas, volume benda putar, panjang busur, dan kurvatur). Perhatian khusus perlu diberikan pada manajemen variabel agar variabel numerik tidak bertabrakan dengan variabel simbolik Maxima saat melakukan penurunan atau integrasi.
+
+\end{document}
