@@ -1,31 +1,64 @@
-PORTOFOLIO TUGAS AKHIR APLIKASI KOMPUTER
+# PORTOFOLIO TUGAS AKHIR APLIKASI KOMPUTER
 
-Nama: Airvita Indah Permatayanto
+<p align="center">
+  **EULER MATH TOOLBOX (EMT)**
+</p>
 
-NIM: 25030630050
+---
 
-Program Studi: S1 Matematika
+## IDENTITAS MAHASISWA
 
-Kelas: B
+| Keterangan | Identitas |
+|---|---|
+| Nama | Airvita Indah Permatayanto |
+| NIM | 25030630050 |
+| Program Studi | S1 Matematika |
+| Kelas | B |
+| Fakultas | FMIPA |
+| Universitas | Universitas Negeri Yogyakarta |
 
-Universitas: Universitas Negeri Yogyakarta
+## DESKRIPSI
 
-Deskripsi
+Repository ini merupakan dokumentasi dan arsip pengerjaan tugas akhir mata kuliah Aplikasi Komputer. Repository ini memuat laporan praktikum, file notebook Euler Math Toolbox (EMT), kode sumber LaTeX, serta dokumentasi gambar dari setiap tugas yang telah dikerjakan.
 
-Repository ini merupakan dokumentasi tugas akhir mata kuliah Aplikasi Komputer yang berisi kumpulan laporan, file program Euler Math Toolbox (EMT), kode sumber LaTeX, serta gambar pendukung hasil pengerjaan tugas.
+## STRUKTUR REPOSITORY
 
-Daftar Isi
+### 1. Dokumen Laporan Akhir
+Berisi kumpulan laporan tugas akhir dalam format PDF.
 
-1. Dokumen Laporan Akhir
-2. File Notebook EMT
-3. Images
-4. Kode Sumber LaTeX
+[📁 Buka Dokumen Laporan Akhir](./Dokumen%20Laporan%20Akhir/)
 
-Tujuan
+### 2. File Notebook EMT
+Berisi kumpulan file notebook dengan ekstensi `.en` yang digunakan dalam pengerjaan tugas menggunakan Euler Math Toolbox.
 
-Repository ini dibuat sebagai dokumentasi dan arsip hasil pengerjaan tugas akhir mata kuliah Aplikasi Komputer.
+[📁 Buka File Notebook EMT](./File%20Notebook%20EMT/)
 
+### 3. Images
+Berisi dokumentasi gambar, grafik, dan hasil visualisasi yang dikelompokkan berdasarkan masing-masing tugas.
 
-Mata Kuliah: Aplikasi Komputer
-Program Studi: Matematika
-Universitas: Universitas Negeri Yogyakarta
+- [Tugas 1](./Images/Tugas%201/)
+- [Tugas 2](./Images/Tugas%202/)
+- [Tugas 3](./Images/Tugas%203/)
+- [Tugas 4](./Images/Tugas%204/)
+- [Tugas 5](./Images/Tugas%205/)
+- [Tugas 6](./Images/Tugas%206/)
+- [Tugas 7](./Images/Tugas%207/)
+- [Tugas 8](./Images/Tugas%208/)
+
+### 4. Kode Sumber LaTeX
+Berisi kumpulan kode sumber LaTeX yang digunakan untuk menyusun laporan tugas akhir.
+
+[📁 Buka Kode Sumber LaTeX](./Kode%20Sumber%20Latex/)
+
+---
+
+## TUJUAN REPOSITORY
+
+Repository ini dibuat sebagai bentuk dokumentasi hasil pembelajaran dan pengerjaan tugas akhir mata kuliah Aplikasi Komputer, khususnya dalam penggunaan Euler Math Toolbox (EMT), serta sebagai arsip digital yang tersusun secara sistematis.
+
+---
+
+<p align="center">
+  **PROGRAM STUDI MATEMATIKA**  
+  **UNIVERSITAS NEGERI YOGYAKARTA**
+</p>
